@@ -99,7 +99,7 @@ const PickupPanel = ({ o, run }) => {
           <div key={it.service_id} className="cap-weigh">
             <div>
               <b>{svc?.name || it.service_id}</b>
-              <span>{it.pieces ? `Customer said about ${it.pieces} clothes (≈ ${it.qty} ${svc?.unit})` : `Customer estimated ${it.qty} ${svc?.unit}`}</span>
+              <span>{it.by_weight ? 'Weigh on the scale and enter the reading' : it.pieces ? `Customer said about ${it.pieces} clothes (≈ ${it.qty} ${svc?.unit})` : `Customer estimated ${it.qty} ${svc?.unit}`}</span>
             </div>
             <input inputMode="decimal" placeholder="Scale" aria-label={`Weight for ${svc?.name || it.service_id}`} value={qty[it.service_id]}
               onChange={(e) => setQty({ ...qty, [it.service_id]: e.target.value.replace(/[^\d.]/g, '') })} />
@@ -114,7 +114,7 @@ const PickupPanel = ({ o, run }) => {
       <PhotoCapture orderId={o.dbId} label="pickup" value={photos} onChange={setPhotos} />
       <div className="cap-bill">
         <span>Final bill</span><b>{items.every((it) => it.qty > 0) ? `₹${bill}` : 'Enter weight'}</b>
-        <small>{bill !== o.estimatedAmount ? `Estimate was ₹${o.estimatedAmount}` : 'Matches the estimate'}</small>
+        <small>{o.bookedItems.some((it) => it.by_weight) ? 'Customer sees this in their app' : bill !== o.estimatedAmount ? `Estimate was ₹${o.estimatedAmount}` : 'Matches the estimate'}</small>
       </div>
       <div className="ops-otp">
         <KeyRound size={15} />

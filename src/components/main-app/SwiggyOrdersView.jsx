@@ -55,21 +55,29 @@ const BillBox = ({ order, onPayNow }) => {
     return (
       <div className="psk-billbox">
         <h4>Bill</h4>
-        <div className="psk-bill-row total"><span>Estimated total</span><span>₹{order.totalAmount}</span></div>
-        <p className="psk-bill-note">Pay on delivery. The final amount is set when your rider weighs the clothes.</p>
+        <div className="psk-bill-row total"><span>To pay</span><span>After weighing</span></div>
+        <p className="psk-bill-note">Your delivery partner weighs your clothes at pickup and the amount appears here.</p>
       </div>
     );
   }
   const weighed = order.finalAmount != null;
   const open = order.dbStatus !== 'cancelled' && order.dbStatus !== 'delivered';
   const pay = async () => { setBusy(true); try { await onPayNow(order); } finally { setBusy(false); } };
+  if (!weighed && order.paidAmount <= 0) {
+    return (
+      <div className="psk-billbox">
+        <h4>Bill</h4>
+        <div className="psk-bill-row total"><span>To pay</span><span>After weighing</span></div>
+        <p className="psk-bill-note"><Scale size={12} style={{ verticalAlign: '-2px' }} /> Your delivery partner weighs your clothes at pickup. The exact amount appears here right away, and you can pay online or at delivery.</p>
+      </div>
+    );
+  }
   return (
     <div className="psk-billbox">
       <h4>{weighed ? 'Final bill' : 'Estimated bill'} {order.paymentStatus === 'paid' ? <span className="psk-paid-pill">PAID</span> : <span className="psk-due-pill">₹{order.dueAmount} DUE</span>}</h4>
       {weighed && order.actualItems ? order.actualItems.map((it, i) => (
         <div key={i} className="psk-bill-row"><span>Weighed: {it.service_id.replace(/-/g, ' ')}</span><span>{it.qty} kg</span></div>
       )) : null}
-      {weighed && <div className="psk-bill-row"><span>Estimated at booking</span><span>₹{order.estimatedAmount}</span></div>}
       <div className="psk-bill-row total"><span>{weighed ? 'Final amount' : 'Estimated amount'}</span><span>₹{order.totalAmount}</span></div>
       {order.paidAmount > 0 && <div className="psk-bill-row"><span>Paid</span><span>−₹{order.paidAmount}</span></div>}
       {order.refundDue > 0 && <div className="psk-bill-row"><span>Refund being processed</span><span>₹{order.refundDue}</span></div>}
@@ -77,7 +85,7 @@ const BillBox = ({ order, onPayNow }) => {
       {open && order.dueAmount > 0 && paymentsLive && (
         <>
           <button className="psk-paynow" onClick={pay} disabled={busy}>{busy ? 'Opening…' : `Pay ₹${order.dueAmount} online now`}</button>
-          <p className="psk-bill-note">Or pay at delivery: cash, or scan the UPI QR your rider shows.</p>
+          <p className="psk-bill-note">Or pay at delivery: cash, or scan the UPI QR your delivery partner shows.</p>
         </>
       )}
     </div>
@@ -133,8 +141,8 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
         <ShieldAlert size={15} />
         <span>
           {p.step >= 2
-            ? 'Share the delivery OTP only after your rider hands over your clothes. Never share it earlier or over a call.'
-            : 'Share the pickup OTP only when your rider is at your door. Never share it over a call or message.'}
+            ? 'Share the delivery OTP only after your delivery partner hands over your clothes. Never share it earlier or over a call.'
+            : 'Share the pickup OTP only when your delivery partner is at your door. Never share it over a call or message.'}
         </span>
       </div>
 
@@ -146,7 +154,7 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
               <span className="captain-avatar qc-avatar" style={{ width: 44, height: 44, fontSize: '.9rem' }}>{order.rider.name[0]}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div className="captain-name">{order.rider.name}</div>
-                <div className="captain-vehicle-text">Your rider · will call you before arriving</div>
+                <div className="captain-vehicle-text">Your delivery partner · will call you before arriving</div>
               </div>
               {order.rider.phone && (
                 <a className="psk-call-btn" href={`tel:${String(order.rider.phone).replace(/\s/g, '')}`} aria-label="Call rider"><Phone size={16} /></a>
@@ -155,13 +163,13 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
           ) : (
             <div style={{ fontSize: '.84rem', lineHeight: 1.45 }}>
               <b>What happens next</b>
-              <div style={{ color: 'var(--qc-ink-3)', marginTop: 2 }}>A Poshak rider will collect your clothes in your pickup slot and call {order.customerPhone ? `you on ${order.customerPhone}` : 'you'} before arriving.</div>
+              <div style={{ color: 'var(--qc-ink-3)', marginTop: 2 }}>We’re assigning a delivery partner. They’ll collect your clothes in your pickup slot and call {order.customerPhone ? `you on ${order.customerPhone}` : 'you'} before arriving.</div>
             </div>
           )}
         </div>
         <div className="psk-detail-card">
           <div className="psk-detail-line"><MapPin size={14} /> <span>{order.pickupAddress}</span></div>
-          <div className="psk-detail-line"><ShoppingBag size={14} /> <span>{order.serviceName} · ₹{order.totalAmount}</span></div>
+          <div className="psk-detail-line"><ShoppingBag size={14} /> <span>{order.serviceName}{order.finalAmount != null ? ` · ₹${order.totalAmount}` : ' · price after weighing'}</span></div>
           <div className="psk-detail-line"><Clock size={14} /> <span>Pickup slot: {order.pickupSlot}</span></div>
         </div>
       </div>
@@ -186,7 +194,7 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
           <XCircle size={15} /> Cancel order (free before pickup)
         </button>
       )}
-      {p.step >= 1 && <p className="psk-small">Cancellation closes once your bag is picked up. Need help? Call your rider or Poshak support.</p>}
+      {p.step >= 1 && <p className="psk-small">Cancellation closes once your bag is picked up. Need help? Call your delivery partner or Poshak support.</p>}
     </motion.div>
   );
 };

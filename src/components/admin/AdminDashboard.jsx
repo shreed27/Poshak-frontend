@@ -413,7 +413,7 @@ const Dashboard = () => {
                   <span className={`ops-badge b-${o.dbStatus}`}>{o.assignment === 'offered' && o.dbStatus === 'captain_assigned' ? 'Offered…' : STATUS_LABEL[o.dbStatus]}</span>
                 </div>
                 <div className="ops-order-name">{o.serviceName}</div>
-                <div className="ops-order-meta">₹{o.totalAmount} · {o.paymentStatus === 'paid' ? 'Paid' : o.paidAmount > 0 ? 'Part paid' : 'COD'} · {o.pickupSlot}</div>
+                <div className="ops-order-meta">{o.finalAmount == null && (o.bookedItems || []).some((it) => it.by_weight) ? 'To be weighed' : `₹${o.totalAmount}`} · {o.paymentStatus === 'paid' ? 'Paid' : o.paidAmount > 0 ? 'Part paid' : 'COD'} · {o.pickupSlot}</div>
                 <div className="ops-order-meta">{ago(o.createdAtIso)}{o.rider ? ` · ${o.rider.name}` : ' · unassigned'}{o.eta ? <b className="ops-eta"> · ETA {fmtMin(o.eta.minutes)}</b> : ''}</div>
               </button>
             ))}

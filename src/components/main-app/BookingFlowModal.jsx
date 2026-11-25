@@ -1,59 +1,46 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Camera, X, Smartphone, CreditCard, Landmark, Wallet, Banknote, Check, Ticket, Clock } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Camera, X, Smartphone, CreditCard, Landmark, Wallet, Banknote, Check, Clock, Trash2, Scale } from 'lucide-react';
 import { useCatalog } from '../../context/CatalogContext';
-import { usePriceQuote } from '../../hooks/usePriceQuote';
 import { slotText } from '../../hooks/useSlots';
 import { SlotPicker } from './SlotPicker';
-import { CouponBox } from './CouponBox';
 import { usePaymentsLive } from '../../lib/payments';
 import { isBackendConfigured } from '../../lib/supabase';
 import { useEscape } from '../../lib/useEscape';
-import { ClothesStepper } from './SwiggyHomeView';
-import { DEFAULT_PIECES, kgFor, estPrice, perPiece, clothesLabel } from '../../lib/estimate';
 
 const MAX_PHOTOS = 4;
 
-// How the customer can pay. Online ones open Razorpay directly on that method; COD is settled with the rider.
+// How the customer will pay once the clothes are weighed. Online ones open Razorpay on that method; COD is settled at delivery.
 export const PAY_METHODS = [
   { id: 'upi', group: 'Pay by UPI', label: 'UPI', sub: 'Google Pay, PhonePe, Paytm, BHIM or any UPI app', Icon: Smartphone, rz: 'upi' },
   { id: 'card', group: 'Cards', label: 'Credit or debit card', sub: 'Visa, Mastercard, RuPay', Icon: CreditCard, rz: 'card' },
   { id: 'netbanking', group: 'Netbanking', label: 'Netbanking', sub: 'SBI, HDFC, ICICI, Axis and all major banks', Icon: Landmark, rz: 'netbanking' },
   { id: 'wallet', group: 'Wallets', label: 'Wallets', sub: 'Amazon Pay, PhonePe, Mobikwik and more', Icon: Wallet, rz: 'wallet' },
-  { id: 'cod', group: 'Pay on delivery', label: 'Pay on delivery', sub: 'Cash or UPI to the rider when your clothes come back', Icon: Banknote }
+  { id: 'cod', group: 'Pay on delivery', label: 'Pay on delivery', sub: 'Cash or UPI to the delivery partner when your clothes come back', Icon: Banknote }
 ];
 
-// Checkout page (full screen on phones). Price is an estimate; the rider weighs at the door and the server bills the real weight.
-export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onSetPieces, onClearBasket, activeAddress, onChangeAddress, onConfirmOrder }) => {
-  const { services } = useCatalog();
+// Checkout: the customer picks services only. The delivery partner weighs the clothes at pickup and that sets the price.
+export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onClearBasket, activeAddress, onChangeAddress, onConfirmOrder }) => {
+  const { services, minCharge } = useCatalog();
   const paymentsLive = usePaymentsLive() && isBackendConfigured;
   const [slot, setSlot] = useState(null);
-  const [coupon, setCoupon] = useState('');
   const [method, setMethod] = useState(null);          // null = default (UPI when online works, else COD)
   const [payOpen, setPayOpen] = useState(false);
   const [notes, setNotes] = useState('');
   const [showExtras, setShowExtras] = useState(false);
-  const [showCoupon, setShowCoupon] = useState(false);
   const [photos, setPhotos] = useState([]);
   const [placing, setPlacing] = useState(false);
   const fileRef = useRef(null);
   useEscape(isOpen && !payOpen, onClose);
   useEscape(payOpen, () => setPayOpen(false));
 
-  // Basket holds number of clothes per service; the server prices an estimated weight until the rider weighs at pickup.
-  const lines = services.filter((s) => basket[s.id] > 0).map((s) => ({ svc: s, n: basket[s.id], kg: kgFor(basket[s.id]) }));
-  const others = services.filter((s) => !(basket[s.id] > 0));
-  const totalPieces = lines.reduce((a, l) => a + l.n, 0);
-  const totalKg = lines.reduce((a, l) => a + l.kg, 0);
-  const items = useMemo(() => lines.map((l) => ({ service_id: l.svc.id, qty: l.kg, pieces: l.n })), [JSON.stringify(basket), services]); // eslint-disable-line react-hooks/exhaustive-deps
-  const quote = usePriceQuote(items, coupon);
-
   if (!isOpen) return null;
 
+  const lines = services.filter((s) => basket[s.id]);
+  const others = services.filter((s) => !basket[s.id]);
   const chosen = PAY_METHODS.find((m) => m.id === (method || (paymentsLive ? 'upi' : 'cod')));
   const online = chosen.id !== 'cod';
   const usable = !online || paymentsLive;
-  const minTopUp = Math.max(0, quote.total - (quote.subtotal - quote.discount));
 
   const addPhotos = (files) => {
     const next = Array.from(files || []).filter((f) => f.type.startsWith('image/')).slice(0, MAX_PHOTOS - photos.length)
@@ -61,7 +48,7 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onSetPieces, on
     setPhotos((p) => [...p, ...next]);
   };
 
-  const canPlace = lines.length > 0 && slot && !quote.couponError && !placing && usable;
+  const canPlace = lines.length > 0 && slot && !placing && usable;
   const place = () => {
     if (!canPlace) return;
     setPlacing(true);
@@ -69,24 +56,25 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onSetPieces, on
     onConfirmOrder({
       orderId: `PSK-${Math.floor(10000 + Math.random() * 90000)}`,
       status: 'active',
-      serviceName: lines.map((l) => l.svc.name).join(' + '),
-      serviceCategory: lines[0].svc.id,
+      serviceName: lines.map((s) => s.name).join(' + '),
+      serviceCategory: lines[0].id,
       laundromatName: 'Poshak',
       laundromatArea: '',
-      itemsCount: totalPieces,
-      weightKg: totalKg.toFixed(1),
-      totalAmount: quote.total,
-      paymentMethod: online ? `Online (${chosen.label})` : 'Pay on delivery (cash / UPI)',
+      itemsCount: 0,
+      weightKg: '',
+      totalAmount: 0,
+      paymentMethod: online ? `Online (${chosen.label}) after weighing` : 'Pay on delivery (cash / UPI)',
       paymentMode: online ? 'online' : 'cod',
       payMethod: chosen.rz || null,
       paymentStatus: 'Pending',
       landmark: a.landmark || '',
       customerPhone: a.phone || '',
-      serviceItems: items,
+      // Price is set by weight at pickup; 1 kg is only a placeholder so the server can create the order.
+      serviceItems: lines.map((s) => ({ service_id: s.id, qty: 1, by_weight: true })),
       pickupSlot: slotText(slot),
       pickupDate: slot?.date,
       pickupWindow: slot?.win,
-      couponCode: coupon || null,
+      couponCode: null,
       deliveryEstimate: '',
       placedAt: 'Just now',
       currentStep: 0,
@@ -109,11 +97,7 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onSetPieces, on
     onClose();
   };
 
-  const cta = placing ? 'Placing…'
-    : !lines.length ? 'Add a service'
-    : !slot ? 'Pick a pickup slot'
-    : !usable ? 'Choose another way to pay'
-    : online ? `Pay ₹${quote.total}` : `Place order · ₹${quote.total}`;
+  const cta = placing ? 'Placing…' : !lines.length ? 'Add a service' : !slot ? 'Pick a pickup slot' : !usable ? 'Choose another way to pay' : 'Place order';
 
   return (
     <div className="qc-sheet-back qc-checkout-back" onClick={onClose}>
@@ -127,7 +111,6 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onSetPieces, on
         exit={{ y: 30, opacity: 0 }}
         transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
       >
-        {/* Header: when and where, like "5 Minutes · Home" in delivery apps */}
         <div className="qc-co-head">
           <button type="button" className="qc-iconbtn" onClick={onClose} aria-label="Back"><ArrowLeft size={18} /></button>
           <button type="button" className="qc-co-where" onClick={onChangeAddress}>
@@ -138,49 +121,46 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onSetPieces, on
         <div className="qc-co-strip">Free pickup & delivery on this order</div>
 
         <div className="qc-sheet-body">
-          {/* Items */}
+          {/* Cart */}
           <div className="qc-card">
-            <div className="qc-card-t">{lines.length ? `${lines.length} ${lines.length === 1 ? 'service' : 'services'} · ${clothesLabel(totalPieces)}` : 'Your cart'}
+            <div className="qc-card-t">{lines.length ? `${lines.length} ${lines.length === 1 ? 'service' : 'services'} in your cart` : 'Your cart'}
               {lines.length > 0 && onClearBasket && <button type="button" className="qc-link-muted" onClick={onClearBasket}>Clear</button>}
             </div>
             {lines.length === 0 ? (
               <div className="qc-empty"><b>Nothing in your cart yet</b><p>Add a service below to schedule a pickup.</p></div>
-            ) : lines.map(({ svc, n }) => (
+            ) : lines.map((svc) => (
               <div key={svc.id} className="qc-cart-row">
                 <img src={svc.image} alt="" />
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <b>{svc.name}</b>
-                  <span>{clothesLabel(n)} · ≈ ₹{perPiece(svc.unitPrice)} each</span>
+                  <span>{svc.turnaround} · priced by weight</span>
                 </div>
-                <em>≈ ₹{estPrice(n, svc.unitPrice)}</em>
-                <ClothesStepper outline n={n} onChange={(v) => onSetPieces(svc.id, v)} />
+                <em>₹{svc.unitPrice}/{svc.unit}</em>
+                <button type="button" className="qc-remove" onClick={() => onToggle(svc.id)} aria-label={`Remove ${svc.name}`}><Trash2 size={15} /></button>
               </div>
             ))}
           </div>
 
-          {/* Add more */}
           {others.length > 0 && (
             <div className="qc-card">
               <div className="qc-card-t">Add to this pickup</div>
               <div className="qc-addmore">
                 {others.map((s) => (
                   <div key={s.id} className="qc-addmore-item">
-                    <div className="qc-addmore-img"><img src={s.image} alt="" /><button type="button" className="qc-add sm" onClick={() => onSetPieces(s.id, DEFAULT_PIECES)}>ADD</button></div>
+                    <div className="qc-addmore-img"><img src={s.image} alt="" /><button type="button" className="qc-add sm" onClick={() => onToggle(s.id)}>ADD</button></div>
                     <b>{s.name}</b>
-                    <span>≈ ₹{perPiece(s.unitPrice)} per piece</span>
+                    <span>₹{s.unitPrice}/{s.unit}</span>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Pickup window */}
           <div className="qc-card">
             <div className="qc-card-t"><Clock size={16} /> Pickup slot</div>
             <SlotPicker value={slot} onChange={setSlot} />
           </div>
 
-          {/* Notes & photos */}
           <div className="qc-card">
             <button type="button" className="qc-row" onClick={() => setShowExtras((v) => !v)} aria-expanded={showExtras}>
               <span className="qc-row-ic"><Camera size={17} /></span>
@@ -207,47 +187,28 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onSetPieces, on
             )}
           </div>
 
-          {/* Coupon */}
-          {quote.fromServer && (
-            <div className="qc-card">
-              {coupon || showCoupon ? (
-                <CouponBox applied={coupon} onApply={setCoupon} quote={quote} enabled />
-              ) : (
-                <button type="button" className="qc-row" onClick={() => setShowCoupon(true)}>
-                  <span className="qc-row-ic"><Ticket size={17} /></span>
-                  <div><b>Apply coupon</b><span>Have a code? Add it here</span></div>
-                  <ChevronRight size={18} style={{ marginLeft: 'auto', color: 'var(--qc-ink-3)' }} />
-                </button>
-              )}
-            </div>
-          )}
-
-          {/* Bill */}
+          {/* Bill: rates now, amount after the weigh-in */}
           {lines.length > 0 && (
             <div className="qc-card qc-billcard">
               <div className="qc-bill">
-                <div><span>Items ({clothesLabel(totalPieces)}, about {totalKg} kg)</span><span>≈ ₹{quote.subtotal}</span></div>
+                {lines.map((s) => <div key={s.id}><span>{s.name}</span><span>₹{s.unitPrice}/{s.unit}</span></div>)}
                 <div><span>Pickup & delivery</span><span className="free">FREE</span></div>
-                {quote.discount > 0 && <div className="save"><span>Discount</span><span>−₹{quote.discount}</span></div>}
-                {minTopUp > 0 && <div><span>Minimum order top-up</span><span>₹{minTopUp}</span></div>}
-                <div className="total"><span>Estimated total</span><span>₹{quote.total}</span></div>
+                <div className="total"><span>To pay</span><span>After weighing</span></div>
               </div>
-              <p className="qc-note">The rider weighs your clothes at pickup and your final price updates in the Orders tab. You only pay for the actual weight.</p>
-              {quote.discount > 0 && <div className="qc-saved">You save ₹{quote.discount} on this order</div>}
+              <p className="qc-note"><Scale size={12} style={{ verticalAlign: '-2px' }} /> Your delivery partner weighs your clothes at pickup. You’ll see the exact amount in the app right away{minCharge ? ` (minimum order ₹${minCharge})` : ''}.</p>
             </div>
           )}
 
           <div className="qc-terms">
             <b>Good to know</b>
             <ul>
-              <li>Prices are by weight. We estimate about 4 clothes per kg; the rider weighs at pickup and sets the final price.</li>
-              <li>If you pay online now, any difference after weighing is settled at delivery.</li>
+              <li>No payment now. You pay only for the actual weight.</li>
+              <li>{online ? 'You’ll get a payment request in the app as soon as your clothes are weighed.' : 'Pay by cash or UPI when your clothes are delivered.'}</li>
               <li>Cancel free any time before pickup from the Orders tab.</li>
             </ul>
           </div>
         </div>
 
-        {/* Pay bar: method on the left (tap to change), amount button on the right */}
         <div className="qc-paybar">
           <button type="button" className="qc-paywith" onClick={() => setPayOpen(true)}>
             <span>Pay using <ChevronUp size={13} /></span>
@@ -256,13 +217,12 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onSetPieces, on
           <button type="button" className="qc-primary" disabled={!canPlace} onClick={place}>{cta}</button>
         </div>
 
-        {/* Payment options sheet */}
         <AnimatePresence>
           {payOpen && (
             <motion.div className="qc-paysheet-back" onClick={() => setPayOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <motion.div className="qc-paysheet" onClick={(e) => e.stopPropagation()} initial={{ y: 60 }} animate={{ y: 0 }} exit={{ y: 60 }} transition={{ duration: 0.18 }}>
                 <div className="qc-paysheet-head">
-                  <div><b>Select payment option</b><span>Order amount ₹{quote.total} (estimate)</span></div>
+                  <div><b>How will you pay?</b><span>You pay after your clothes are weighed</span></div>
                   <button type="button" className="qc-iconbtn" onClick={() => setPayOpen(false)} aria-label="Close"><X size={18} /></button>
                 </div>
                 {!paymentsLive && <p className="qc-paynote">Online payments are being switched on. You can pay on delivery today.</p>}

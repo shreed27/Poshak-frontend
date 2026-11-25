@@ -28,7 +28,6 @@ import './QuickCommerce.css';
 
 import { useCatalog } from '../../context/CatalogContext';
 import { askConfirm } from '../../lib/confirm';
-import { estPrice } from '../../lib/estimate';
 
 // Demo data from earlier builds (fake Bengaluru addresses / orders) must not
 // leak into a real, location-aware session.
@@ -64,9 +63,10 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
     const b = loadJson('poshak_cart_pieces', {});
     return b && typeof b === 'object' && !Array.isArray(b) ? b : {};
   });
-  const setPieces = (id, n) => setBasket((b) => {
+  // Customers only pick services; the weight (and so the price) is set at pickup.
+  const toggleService = (id) => setBasket((b) => {
     const next = { ...b };
-    if (n >= 1) next[id] = Math.round(n); else delete next[id];
+    if (next[id]) delete next[id]; else next[id] = 1;
     return next;
   });
 
@@ -148,6 +148,8 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
           const before = prevStatus.get(o.orderId);
           if (before && before !== o.dbStatus) {
             setToast({ text: `#${o.orderId}: ${o.statusLabel}`, key: Date.now() });
+            // Weighed at pickup: the bill is final, so ask online payers to pay now.
+            if (o.dbStatus === 'picked_up' && o.paymentMode === 'online' && o.dueAmount > 0) setBillReady(o);
           }
           prevStatus.set(o.orderId, o.dbStatus);
         });
@@ -197,7 +199,8 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
             Promise.all(files.map((f) => uploadOrderPhoto(saved.dbId, f, 'customer')))
               .catch((e) => setToast({ text: `Order placed, but a photo did not upload: ${e.message}`, key: Date.now() }));
           }
-          if (order.paymentMode === 'online') return handlePayNow(saved, { method: order.payMethod, contact: order.customerPhone });
+          // No payment at booking: the price is set by weight at pickup. Remember how they want to pay for then.
+          try { if (order.payMethod) localStorage.setItem(`poshak_paywith_${saved.orderId || order.orderId}`, order.payMethod); } catch { /* ignore */ }
         })
         .catch((err) => {
           console.error('Order save failed:', err);
@@ -215,7 +218,8 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
   };
 
   // Opens Razorpay for whatever is still due. Safe to call again later (e.g. after the final weigh-in bill).
-  const [payIssue, setPayIssue] = useState(null);   // { order, opts, message } after a cancelled / failed online payment
+  const [payIssue, setPayIssue] = useState(null);
+  const [billReady, setBillReady] = useState(null);   // order whose clothes were just weighed (online payers)   // { order, opts, message } after a cancelled / failed online payment
   const handlePayNow = async (order, opts = {}) => {
     try {
       await payOnline(order.dbId, opts);
@@ -321,19 +325,14 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
     const names = String(pastOrder.serviceName || '').split(' + ');
     const picked = services.filter(s => names.includes(s.name));
     const list = picked.length ? picked : services.slice(0, 1);
-    const booked = pastOrder.bookedItems || [];
-    setBasket(Object.fromEntries(list.map(s => {
-      const it = booked.find(b => b.service_id === s.id);
-      return [s.id, Math.max(1, Math.round(it?.pieces || (it?.qty ? it.qty * 4 : 10)))];
-    })));
+    setBasket(Object.fromEntries(list.map(s => [s.id, 1])));
     setIsBookingModalOpen(true);
   };
 
   const activeOrder = orders.find(o => o.status === 'active') || null;
   const basketLines = services.filter(s => basket[s.id] > 0);
   const totalCartCount = basketLines.length;
-  const basketPieces = basketLines.reduce((a, s) => a + basket[s.id], 0);
-  const basketEst = basketLines.reduce((a, s) => a + estPrice(basket[s.id], s.unitPrice), 0);
+
 
   // Distance between where the user physically is and the selected address
   const awayKm = useMemo(
@@ -401,7 +400,7 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
                 activeOrder={activeOrder}
                 onNavigateToOrders={() => setActiveTab('orders')}
                 basket={basket}
-                onSetPieces={setPieces}
+                onToggle={toggleService}
                 onRequestQuote={openQuote}
                 now={now}
               />
@@ -465,10 +464,10 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
       {totalCartCount > 0 && !isBookingModalOpen && activeTab === 'laundry' && (
         <button type="button" className="qc-cartbar" onClick={openCart}>
           <span className="qc-cartbar-l">
-            <b>{totalCartCount} {totalCartCount === 1 ? 'service' : 'services'} · {basketPieces} clothes</b>
-            <span>≈ ₹{Math.round(basketEst)}</span>
+            <b>{totalCartCount} {totalCartCount === 1 ? 'service' : 'services'} added</b>
+            <span>{basketLines.map(s => s.name).join(' + ')}</span>
           </span>
-          <span className="qc-cartbar-r">Checkout <ChevronRight size={18} strokeWidth={2.6} /></span>
+          <span className="qc-cartbar-r">View cart <ChevronRight size={18} strokeWidth={2.6} /></span>
         </button>
       )}
 
@@ -479,7 +478,7 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
             isOpen={isBookingModalOpen}
             onClose={() => setIsBookingModalOpen(false)}
             basket={basket}
-            onSetPieces={setPieces}
+            onToggle={toggleService}
             activeAddress={address}
             onChangeAddress={() => setIsLocationPickerOpen(true)}
             onClearBasket={() => setBasket({})}
@@ -508,6 +507,19 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
           />
         )}
       </AnimatePresence>
+
+      {billReady && (
+        <div className="qc-dialog-back" onClick={() => setBillReady(null)}>
+          <div className="qc-dialog" role="alertdialog" aria-label="Your bill is ready" onClick={(e) => e.stopPropagation()}>
+            <h4>Your bill is ready: ₹{billReady.dueAmount}</h4>
+            <p>Your clothes for #{billReady.orderId} have been weighed{(billReady.actualItems || []).length ? ` (${billReady.actualItems.map(it => `${it.qty} kg`).join(' + ')})` : ''}. Pay now, or pay when they are delivered.</p>
+            <div className="qc-dialog-actions">
+              <button type="button" onClick={() => setBillReady(null)}>Later</button>
+              <button type="button" className="primary" onClick={() => { const o = billReady; setBillReady(null); let m = null; try { m = localStorage.getItem(`poshak_paywith_${o.orderId}`); } catch { /* ignore */ } handlePayNow(o, { method: m || undefined, contact: o.customerPhone }); }}>Pay ₹{billReady.dueAmount}</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {payIssue && (
         <div className="qc-dialog-back" onClick={() => setPayIssue(null)}>

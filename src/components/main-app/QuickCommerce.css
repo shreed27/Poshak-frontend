@@ -338,3 +338,11 @@
 .qc-step input:focus, .qc-ostep input:focus { background: rgba(0, 0, 0, 0.08); border-radius: 6px; }
 .qc-item-rate { color: var(--qc-ink-4); font-weight: 600; }
 .qc-item-cta .qc-est { max-width: 120px; text-align: right; white-space: normal; }
+
+/* ADD ↔ ADDED toggle (no quantities: price is set by weight at pickup) */
+.qc-add { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.qc-add.added { background: var(--qc-brand); border-color: var(--qc-brand); color: #fff; }
+.qc-add.added:hover { background: var(--qc-brand-ink); }
+.qc-remove { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--qc-line-2); background: var(--qc-card); color: var(--qc-ink-3); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+.qc-remove:hover { color: #c62828; border-color: #c62828; }
+.qc-bill .total span:last-child { color: var(--qc-brand-ink); }

@@ -361,3 +361,5 @@
   .lp-mapcard .psk-pinmap { height: 190px; }
 }
 @media (max-width: 380px) { .lp-grid { grid-template-columns: 1fr; } }
+.lp-dist { margin-left: auto; flex-shrink: 0; font-size: 0.72rem; font-weight: 700; color: #7c808a; padding-left: 8px; }
+.lp-pinrow { margin-top: 8px; border: 1px dashed rgba(20, 22, 28, 0.18); border-radius: 12px; }

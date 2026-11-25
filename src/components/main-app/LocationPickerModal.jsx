@@ -108,6 +108,13 @@ export const LocationPickerModal = ({
     setPincode(p?.pincode || '');
   };
 
+  // Search results from Google only carry a place id: fetch its coordinates on tap.
+  const pickResult = async (r) => {
+    if (r.lat != null) return goConfirm({ lat: r.lat, lng: r.lng }, r);
+    try { setSearching(true); const full = await r.resolve(); setSearching(false); goConfirm({ lat: full.lat, lng: full.lng }, full); }
+    catch { setSearching(false); setSearchErr('Could not open that place. Try another result, or drop a pin on the map.'); }
+  };
+
   const goConfirm = async (pt, known) => {
     setPoint(pt);
     setStep('confirm');
@@ -275,15 +282,22 @@ export const LocationPickerModal = ({
                 <h4 className="lp-sec">Search results</h4>
                 <div className="lp-list">
                   {results.map((r, i) => (
-                    <button type="button" key={i} className="lp-row" onClick={() => goConfirm({ lat: r.lat, lng: r.lng }, r)}>
+                    <button type="button" key={i} className="lp-row" onClick={() => pickResult(r)}>
                       <span className="lp-ic sm"><MapPin size={16} /></span>
                       <span className="lp-txt"><strong>{r.shortName}</strong><small>{r.displayName}</small></span>
+                      {r.distanceKm != null && <small className="lp-dist">{r.distanceKm < 1 ? `${Math.round(r.distanceKm * 1000)} m` : `${r.distanceKm.toFixed(1)} km`}</small>}
                     </button>
                   ))}
                 </div>
               </section>
             )}
-            {query.trim().length >= 3 && !searching && results.length === 0 && !searchErr && <div className="lp-empty">No places found for “{query}”. Try a nearby landmark.</div>}
+            {query.trim().length >= 3 && !searching && results.length === 0 && !searchErr && <div className="lp-empty">No places found for “{query}”. Try a nearby landmark, or drop a pin on the map below.</div>}
+            {query.trim().length >= 3 && !searching && (
+              <button type="button" className="lp-row lp-pinrow" onClick={() => goConfirm({ ...SERVICE_AREA.center })}>
+                <span className="lp-ic sm"><MapPin size={16} /></span>
+                <span className="lp-txt"><strong>Can’t find it? Drop a pin on the map</strong><small>Move the map to your building, then add your flat number</small></span>
+              </button>
+            )}
 
             {addresses.length > 0 && (
               <section>

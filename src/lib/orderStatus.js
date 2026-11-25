@@ -12,7 +12,7 @@ export const STATUS_STEP = {
 
 export const STATUS_LABEL = {
   placed: 'New order',
-  captain_assigned: 'Captain on the way',
+  captain_assigned: 'Delivery partner on the way',
   picked_up: 'Picked up',
   cleaning: 'Being cleaned',
   ready: 'Ready for delivery',

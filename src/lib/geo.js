@@ -1,4 +1,4 @@
-// Geo helpers: distance maths, reverse/forward geocoding (OpenStreetMap Nominatim),
+// Geo helpers: distance maths, reverse geocoding (OpenStreetMap Nominatim), place search (Google Places / Photon),
 // and routing (OSRM public demo server).
 // All endpoints are keyless. For production, swap them for a paid provider
 // (Google Maps / Mapbox / Ola Maps) — public servers are rate limited.
@@ -67,17 +67,95 @@ export const reverseGeocode = async (lat, lng, signal) => {
   return { ...parseNominatim(data), lat, lng };
 };
 
-export const searchPlaces = async (query, near, signal) => {
-  const q = encodeURIComponent(query);
-  // Restrict results to a box (~±5 km) around `near`, so only nearby places come back.
-  const view = near
-    ? `&bounded=1&viewbox=${near.lng - 0.05},${near.lat + 0.05},${near.lng + 0.05},${near.lat - 0.05}`
-    : '';
-  const data = await fetchJson(
-    `${NOMINATIM}/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=in${view}&q=${q}`,
-    { signal }
-  );
+// ---- Place search ------------------------------------------------------------------------------
+// 1) Google Places (best coverage of Indian buildings, PGs and apartments) when VITE_GOOGLE_MAPS_KEY is set.
+// 2) Otherwise Photon: free, matches as you type ("Royal resi" → "Royal Residence") and ranks places near us first.
+// 3) Nominatim as a last resort. Every result has lat/lng, or a resolve() that fetches them (Google).
+const GKEY = import.meta.env.VITE_GOOGLE_MAPS_KEY;
+let gSession = null;
+const newSession = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
+
+const googleDetails = async (placeId, signal) => {
+  const res = await fetch(`https://places.googleapis.com/v1/places/${placeId}?sessionToken=${gSession || ''}`, {
+    signal,
+    headers: { 'X-Goog-Api-Key': GKEY, 'X-Goog-FieldMask': 'location,formattedAddress,displayName,addressComponents' }
+  });
+  gSession = null;                                    // a session ends with the details call
+  if (!res.ok) throw new Error('Could not open that place');
+  const d = await res.json();
+  const comp = (t) => (d.addressComponents || []).find((c) => c.types?.includes(t))?.longText || '';
+  const area = comp('sublocality_level_1') || comp('sublocality') || comp('neighborhood');
+  const road = comp('route');
+  return {
+    lat: d.location.latitude, lng: d.location.longitude,
+    streetArea: [d.displayName?.text, road, area].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3).join(', '),
+    shortName: d.displayName?.text || area || 'Selected location',
+    city: comp('locality') || comp('administrative_area_level_2'),
+    pincode: comp('postal_code'), state: comp('administrative_area_level_1'),
+    displayName: d.formattedAddress || ''
+  };
+};
+
+const searchGoogle = async (query, near, signal) => {
+  if (!gSession) gSession = newSession();
+  const res = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
+    method: 'POST', signal,
+    headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GKEY },
+    body: JSON.stringify({
+      input: query, sessionToken: gSession, includedRegionCodes: ['in'], languageCode: 'en',
+      ...(near ? { locationBias: { circle: { center: { latitude: near.lat, longitude: near.lng }, radius: 8000 } }, origin: { latitude: near.lat, longitude: near.lng } } : {})
+    })
+  });
+  if (!res.ok) throw new Error(`Google ${res.status}`);
+  const data = await res.json();
+  return (data.suggestions || []).filter((x) => x.placePrediction).slice(0, 7).map(({ placePrediction: p }) => ({
+    shortName: p.structuredFormat?.mainText?.text || p.text?.text,
+    displayName: p.structuredFormat?.secondaryText?.text || p.text?.text,
+    distanceKm: p.distanceMeters != null ? p.distanceMeters / 1000 : null,
+    resolve: (sig) => googleDetails(p.placeId, sig)
+  }));
+};
+
+const searchPhoton = async (query, near, signal) => {
+  const bias = near ? `&lat=${near.lat}&lon=${near.lng}&location_bias_scale=0.6&zoom=14` : '';
+  const box = near ? `&bbox=${near.lng - 0.25},${near.lat - 0.25},${near.lng + 0.25},${near.lat + 0.25}` : '';
+  const data = await fetchJson(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=8&lang=en${bias}${box}`, { signal });
+  return (data?.features || []).map((f) => {
+    const p = f.properties || {};
+    const [lng, lat] = f.geometry.coordinates;
+    const area = p.district || p.locality || p.suburb || '';
+    const road = [p.housenumber, p.street].filter(Boolean).join(' ');
+    const name = p.name || road || area;
+    return {
+      lat, lng,
+      streetArea: [p.name && p.name !== road ? p.name : null, road, area].filter(Boolean).join(', '),
+      shortName: name || 'Place',
+      city: p.city || p.county || '', pincode: p.postcode || '', state: p.state || '',
+      displayName: [road && road !== name ? road : null, area, p.city, p.postcode].filter(Boolean).join(', ')
+    };
+  });
+};
+
+const searchNominatim = async (query, near, signal) => {
+  const view = near ? `&viewbox=${near.lng - 0.1},${near.lat + 0.1},${near.lng + 0.1},${near.lat - 0.1}` : '';
+  const data = await fetchJson(`${NOMINATIM}/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=in${view}&q=${encodeURIComponent(query)}`, { signal });
   return (data || []).map(parseNominatim);
+};
+
+export const placeSearchProvider = GKEY ? 'google' : 'osm';
+
+export const searchPlaces = async (query, near, signal) => {
+  let list = [];
+  if (GKEY) {
+    try { list = await searchGoogle(query, near, signal); } catch (e) { if (e.name === 'AbortError') throw e; }
+  }
+  if (!list.length) {
+    try { list = await searchPhoton(query, near, signal); } catch (e) { if (e.name === 'AbortError') throw e; }
+  }
+  if (!list.length) list = await searchNominatim(query, near, signal);
+  // Nearest first, so places in our area beat same-named places across the city.
+  if (near) list.forEach((r) => { if (r.distanceKm == null && r.lat != null) r.distanceKm = haversineKm(near, r); });
+  return near ? list.sort((a, b) => (a.distanceKm ?? 99) - (b.distanceKm ?? 99)) : list;
 };
 
 // Road route between two points. Returns { points: [[lat,lng]...], km, minutes, routed }.
