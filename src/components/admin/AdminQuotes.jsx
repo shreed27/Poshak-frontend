@@ -87,7 +87,7 @@ export const AdminQuotes = ({ onCount }) => {
             </div>
             <div className="aq-contact">
               <a className="ops-btn" href={`tel:${sel.customer_phone}`}><Phone size={14} /> Call</a>
-              <a className="ops-btn" target="_blank" rel="noreferrer" href={`https://wa.me/91${sel.customer_phone}?text=${encodeURIComponent(`Hi ${sel.customer_name || ''}, this is Poshak about your quote request ${sel.quote_no}.`)}`}><MessageCircle size={14} /> WhatsApp</a>
+              <a className="ops-btn" target="_blank" rel="noreferrer" href={`https://wa.me/91${sel.customer_phone}?text=${encodeURIComponent(`Hi ${sel.customer_name || ''}, this is Pohsak about your quote request ${sel.quote_no}.`)}`}><MessageCircle size={14} /> WhatsApp</a>
               <a className="ops-btn" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${sel.pickup_lat},${sel.pickup_lng}`}><MapPin size={14} /> Map</a>
             </div>
 

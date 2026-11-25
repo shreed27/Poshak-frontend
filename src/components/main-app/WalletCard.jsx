@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Wallet } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
-const KIND = { claim: 'Complaint credit', referral: 'Referral bonus', plan: 'Plan credit', refund: 'Refund', order_payment: 'Used on order', adjustment: 'Credit from Poshak', tip_refund: 'Tip refund' };
+const KIND = { claim: 'Complaint credit', referral: 'Referral bonus', plan: 'Plan credit', refund: 'Refund', order_payment: 'Used on order', adjustment: 'Credit from Pohsak', tip_refund: 'Tip refund' };
 
 // Real wallet (server ledger) when signed in; the old on-device demo wallet otherwise.
 // Wallet money is credit only (claims, referrals, plans) — it cannot be topped up directly.
@@ -31,7 +31,7 @@ export const WalletCard = ({ user, demoBalance, onAddMoney, children }) => {
   return (
     <div className="psk-wallet">
       <div className="psk-wallet-head">
-        <span><Wallet size={20} color="#fa5929" /> <b>Poshak Wallet</b></span>
+        <span><Wallet size={20} color="#fa5929" /> <b>Pohsak Wallet</b></span>
         <strong>₹{shown ?? '…'}</strong>
       </div>
       {live ? (

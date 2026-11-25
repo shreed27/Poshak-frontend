@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Bell } from 'lucide-react';
 import { useNotifications } from '../hooks/useNotifications';
+import { brandify } from '../lib/brand';
 
 const ago = (iso) => {
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
@@ -25,8 +26,8 @@ export const NotificationBell = ({ userId, onNew, dark = false }) => {
             {items.length === 0 && <div className="psk-bell-empty">Nothing yet. Order updates show up here.</div>}
             {items.map((n) => (
               <div key={n.id} className={`psk-bell-item ${n.read_at ? '' : 'new'}`}>
-                <b>{n.title}</b>
-                {n.body && <span>{n.body}</span>}
+                <b>{brandify(n.title)}</b>
+                {n.body && <span>{brandify(n.body)}</span>}
                 <small>{ago(n.created_at)}</small>
               </div>
             ))}

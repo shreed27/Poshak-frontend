@@ -27,7 +27,7 @@ Deno.serve(handle(async (req) => {
   const qr = await rzp('/payments/qr_codes', {
     body: {
       type: 'upi_qr',
-      name: `Poshak ${o.order_code}`,
+      name: `Pohsak ${o.order_code}`,
       usage: 'single_use',
       fixed_amount: true,
       payment_amount: Math.round(due * 100),

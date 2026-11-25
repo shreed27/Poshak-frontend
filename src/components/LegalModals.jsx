@@ -44,7 +44,7 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
               </span>
             </div>
             <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#111', margin: 0 }}>
-              Poshak Legal & Privacy Center
+              Pohsak Legal & Privacy Center
             </h3>
             <span style={{ fontSize: '0.74rem', color: '#686b78' }}>
               Compliant with India's Digital Personal Data Protection (DPDP) Act, 2023
@@ -132,7 +132,7 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
                 <ShieldCheck size={20} color="#059669" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div style={{ fontSize: '0.8rem', color: '#065f46' }}>
                   <strong>Digital Personal Data Protection (DPDP) Act, 2023 Statutory Notice:</strong><br />
-                  Under Section 5 of the DPDP Act, 2023, Poshak (Data Fiduciary) provides this itemised notice informing you of the specific personal data collected, lawful purposes of processing, and mechanisms to exercise your rights.
+                  Under Section 5 of the DPDP Act, 2023, Pohsak (Data Fiduciary) provides this itemised notice informing you of the specific personal data collected, lawful purposes of processing, and mechanisms to exercise your rights.
                 </div>
               </div>
 
@@ -140,7 +140,7 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
                 1. Data Fiduciary Identity
               </h4>
               <p>
-                <strong>Poshak</strong> ("Poshak", "we", "us", or "our")<br />
+                <strong>Pohsak</strong> ("Pohsak", "we", "us", or "our")<br />
                 Bengaluru, Karnataka, India · Phone: <code>+91 91610 91144</code><br />
                 Contact: <code>{BRAND.email}</code>
               </p>
@@ -151,9 +151,9 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
               <p>We collect only the minimal personal data strictly necessary to fulfill doorstep laundry and dry cleaning services:</p>
               <ul style={{ paddingLeft: '1.25rem', margin: '0.5rem 0' }}>
                 <li><strong>Identity & Contact:</strong> Full name, verified mobile phone number, email address.</li>
-                <li><strong>Doorstep Geolocation & Address:</strong> Apartment / house number, building name, street area, landmark, pincode, and optional GPS coordinates for captain navigation.</li>
+                <li><strong>Doorstep Geolocation & Address:</strong> Apartment / house number, building name, street area, landmark, pincode, and optional GPS coordinates so your delivery partner can find you.</li>
                 <li><strong>Garment Imagery:</strong> User-uploaded photos of clothes, laundry bags, and pre-existing garment stains for digital care tagging and doorstep weigh-in records.</li>
-                <li><strong>Transaction Records:</strong> Laundry package selected, digital scale weight, pickup time window, and delivery receipts (Payment is executed via third-party RBI-authorized gateways or cash on delivery; no debit/credit card CVV or netbanking passwords are ever stored by Poshak).</li>
+                <li><strong>Transaction Records:</strong> Services selected, the weight recorded at pickup, and delivery receipts (Payment is executed via third-party RBI-authorized gateways or cash on delivery; no debit/credit card CVV or netbanking passwords are ever stored by Pohsak).</li>
               </ul>
 
               <h4 style={{ fontSize: '1rem', fontWeight: '800', color: '#111', marginTop: '1.25rem' }}>
@@ -161,8 +161,8 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
               </h4>
               <p>Your personal data is processed solely for the following specified purposes pursuant to Section 4 and Section 6 of the DPDP Act, 2023:</p>
               <ul style={{ paddingLeft: '1.25rem', margin: '0.5rem 0' }}>
-                <li>Scheduling and dispatching delivery captains to your doorstep for certified digital weigh-in.</li>
-                <li>Executing customized fabric care (hypoallergenic RO wash, steam pressing, zero-shrink dry cleaning).</li>
+                <li>Assigning a delivery partner to collect your clothes and weigh them at your door.</li>
+                <li>Washing, drying, ironing, dry cleaning and alterations as you ordered.</li>
                 <li>Sending real-time milestone notifications, pickup OTP, and delivery verification OTP.</li>
                 <li>Invoicing, accounting, and statutory GST tax compliance in India.</li>
               </ul>
@@ -183,35 +183,35 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
                 1. Service Scope & Doorstep Protocol
               </h4>
               <p>
-                Poshak operates direct fabric care and laundry facilities in Bengaluru. When you schedule a pickup, our delivery captain arrives at your designated doorstep with a certified digital scale to weigh your garments in your presence and seal them in a numbered tamper-evident laundry bag.
+                Pohsak provides doorstep laundry in Bengaluru. When you place an order, a delivery partner is assigned, calls you before arriving, and weighs your clothes at your door in your presence.
               </p>
 
               <h4 style={{ fontSize: '1rem', fontWeight: '800', color: '#111', marginTop: '1.25rem' }}>
                 2. Zero Advance Payment Policy
               </h4>
               <p>
-                Poshak does not charge advance fees for doorstep laundry. The final bill is calculated based on actual digital weigh-in at your doorstep. Payment is collected on delivery via UPI, card, or cash after your fresh crisp clothes are handed back.
+                Pohsak does not charge advance fees for doorstep laundry. The final bill is calculated based on actual digital weigh-in at your doorstep. You can pay online in the app once your clothes are weighed, or by UPI or cash when they are delivered.
               </p>
 
               <h4 style={{ fontSize: '1rem', fontWeight: '800', color: '#111', marginTop: '1.25rem' }}>
                 3. Garment Care & Special Fabrics Disclaimer
               </h4>
               <p>
-                While our facility uses pure RO soft water, Italian vacuum steam presses, and zero-bleed eco-solvents, customers must notify us of delicate fabrics (pure zaris, raw silks, cashmere) or stubborn existing stains via the app notes or during captain handover. Poshak is not liable for normal wear-and-tear, colour bleeding caused by manufacturer dye defects, or items left inside garment pockets (pens, coins, jewellery).
+                Please tell us about delicate fabrics (pure zaris, raw silks, cashmere) or existing stains in the order notes or when you hand over your clothes. Pohsak is not liable for normal wear-and-tear, colour bleeding caused by manufacturer dye defects, or items left inside garment pockets (pens, coins, jewellery).
               </p>
 
               <h4 style={{ fontSize: '1rem', fontWeight: '800', color: '#111', marginTop: '1.25rem' }}>
                 4. Turnaround Times & Delivery
               </h4>
               <p>
-                Wash & Fold and Wash, Fold & Iron are ready in about 24 hours. Alteration and dry-cleaning timelines are given in your quote. In the event of unforeseen monsoon traffic or city disruptions in Bengaluru, customer care proactively reschedules your delivery window.
+                Wash & Fold and Wash, Fold & Iron are ready in about 24 hours. Alteration and dry-cleaning timelines are given in your quote. If there is a delay, we call you to arrange delivery.
               </p>
 
               <h4 style={{ fontSize: '1rem', fontWeight: '800', color: '#111', marginTop: '1.25rem' }}>
-                5. Free Cancellation & Rescheduling
+                5. Free Cancellation
               </h4>
               <p>
-                You may reschedule or cancel your pickup window free of charge at any time before Captain Vikram arrives at your doorstep.
+                You may cancel your order free of charge from the Orders tab at any time before your clothes are picked up.
               </p>
 
               <h4 style={{ fontSize: '1rem', fontWeight: '800', color: '#111', marginTop: '1.25rem' }}>
@@ -227,14 +227,14 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
           {activeTab === 'rights' && (
             <div>
               <p>
-                As a Data Principal under Chapter III of the Digital Personal Data Protection Act, 2023, you have the following statutory rights regarding your personal data processed by Poshak:
+                As a Data Principal under Chapter III of the Digital Personal Data Protection Act, 2023, you have the following statutory rights regarding your personal data processed by Pohsak:
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '1rem' }}>
                 <div style={{ background: '#f9fafb', border: '1px solid #ebebeb', padding: '1rem', borderRadius: '12px' }}>
                   <strong style={{ color: '#111', fontSize: '0.92rem' }}>1. Right to Access Information (Section 11)</strong>
                   <p style={{ margin: '0.25rem 0 0', fontSize: '0.8rem', color: '#555' }}>
-                    You have the right to obtain a summary of personal data being processed by Poshak, the processing activities undertaken, and the identities of any data processors involved.
+                    You have the right to obtain a summary of personal data being processed by Pohsak, the processing activities undertaken, and the identities of any data processors involved.
                   </p>
                 </div>
 
@@ -248,7 +248,7 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
                 <div style={{ background: '#f9fafb', border: '1px solid #ebebeb', padding: '1rem', borderRadius: '12px' }}>
                   <strong style={{ color: '#111', fontSize: '0.92rem' }}>3. Right of Grievance Redressal (Section 13)</strong>
                   <p style={{ margin: '0.25rem 0 0', fontSize: '0.8rem', color: '#555' }}>
-                    You have the right to register a grievance with our designated Grievance Officer regarding any act or omission by Poshak. You also have the right to escalate unresolved grievances to the Data Protection Board of India (DPBI).
+                    You have the right to register a grievance with our designated Grievance Officer regarding any act or omission by Pohsak. You also have the right to escalate unresolved grievances to the Data Protection Board of India (DPBI).
                   </p>
                 </div>
 
@@ -283,7 +283,7 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
                   Designated Grievance Redressal Officer (DPDP Act, 2023)
                 </h4>
                 <p style={{ fontSize: '0.82rem', color: '#7c2d12', margin: '0 0 1rem' }}>
-                  Pursuant to Section 8(9) and Section 13 of the Digital Personal Data Protection Act, 2023, Poshak has appointed a designated Grievance Officer:
+                  Pursuant to Section 8(9) and Section 13 of the Digital Personal Data Protection Act, 2023, Pohsak has appointed a designated Grievance Officer:
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.82rem' }}>

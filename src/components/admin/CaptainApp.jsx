@@ -333,7 +333,7 @@ const Captain = () => {
   return (
     <div className="ops-root ops-captain">
       <header className="ops-top">
-        <div className="ops-brand">Poshak <span>Rider</span></div>
+        <div className="ops-brand">Pohsak <span>Rider</span></div>
         <div className="ops-top-right">
           <LangSwitch compact />
           <SosButton activeOrderId={orders.find((o) => o.status === 'active')?.dbId} />
@@ -434,7 +434,7 @@ const Captain = () => {
 };
 
 export const CaptainApp = () => (
-  <OpsGate title="Poshak Rider" roles={['captain']} kind="rider">
+  <OpsGate title="Pohsak Rider" roles={['captain']} kind="rider">
     <Captain />
   </OpsGate>
 );

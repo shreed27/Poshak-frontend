@@ -31,7 +31,7 @@ export const RefundDialog = ({ order, onClose, onDone }) => {
   };
 
   const opts = [
-    ['wallet', Wallet, 'To Poshak wallet', 'Instant · customer can use it on the next order'],
+    ['wallet', Wallet, 'To Pohsak wallet', 'Instant · customer can use it on the next order'],
     ['razorpay', CreditCard, 'To original payment', 'Razorpay refund · 5–7 working days'],
     ['manual', ClipboardCheck, 'Already refunded', 'Just record a refund you did outside the app']
   ];

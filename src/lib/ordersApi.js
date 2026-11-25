@@ -85,7 +85,7 @@ export const fromRow = (r, secret, checks = {}) => {
       ? {
           name: r.captain_name,
           phone: /^\d{10}$/.test(r.captain_phone || '') ? `+91${r.captain_phone}` : (r.captain_phone || ''),
-          vehicle: r.captain_vehicle || 'Poshak delivery partner',
+          vehicle: r.captain_vehicle || 'Pohsak delivery partner',
           rating: '★',
           avatar: `https://ui-avatars.com/api/?background=fa5929&color=fff&name=${encodeURIComponent(r.captain_name)}`
         }

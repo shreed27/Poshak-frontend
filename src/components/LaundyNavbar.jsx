@@ -110,7 +110,7 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
             >
-              Poshak
+              Pohsak
             </motion.a>
 
             {/* Center Location & Live Time */}
@@ -164,7 +164,7 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
                   }}
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  title="Open Poshak Customer Dashboard"
+                  title="Open Pohsak Customer Dashboard"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
                 >
                   <img src={user.picture} alt={user.name} className="laundy-user-avatar" />
@@ -246,7 +246,7 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
             >
               <div className="laundy-drawer-top">
-                <span className="drawer-brand">Poshak</span>
+                <span className="drawer-brand">Pohsak</span>
                 <motion.button 
                   className="drawer-close-btn" 
                   onClick={() => setIsMenuOpen(false)}
@@ -344,7 +344,7 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
               </div>
 
               <div className="drawer-footer-copyright">
-                <span>© {new Date().getFullYear()} Poshak. All rights reserved.</span>
+                <span>© {new Date().getFullYear()} Pohsak. All rights reserved.</span>
               </div>
             </motion.div>
           </motion.div>

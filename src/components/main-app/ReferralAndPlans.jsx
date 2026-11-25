@@ -25,7 +25,7 @@ export const ReferralAndPlans = ({ onWalletChanged }) => {
 
   const link = `${window.location.origin}/?ref=${ref.code}`;
   const share = async () => {
-    const text = `Get your laundry picked up & delivered with Poshak. Use my code ${ref.code} and we both get ₹${ref.bonus} after your first order: ${link}`;
+    const text = `Get your laundry picked up & delivered with Pohsak. Use my code ${ref.code} and we both get ₹${ref.bonus} after your first order: ${link}`;
     try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); setMsg('Invite copied'); } } catch { /* cancelled */ }
   };
   const apply = async (e) => {

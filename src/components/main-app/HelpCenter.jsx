@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
 import { useCatalog } from '../../context/CatalogContext';
 import { PhotoCapture } from '../admin/PhotoCapture';
-import { supportPhone, grievanceEmail } from '../../lib/brand';
+import { supportPhone, grievanceEmail, brandify } from '../../lib/brand';
 
 export const CATEGORIES = [
   ['missing_item', 'A garment is missing'], ['damaged', 'A garment is damaged'], ['quality', 'Cleaning / ironing quality'],
@@ -38,7 +38,7 @@ const Thread = ({ t, onBack }) => {
       <p className="psk-small">{CATEGORIES.find((c) => c[0] === t.category)?.[1]}{!closed && !t.ack_at ? ` · reply due ${left(t.due_ack_at)}` : ''}</p>
       {t.resolution === 'credit' && <p className="psk-credit">₹{t.resolution_amount} credited to your wallet</p>}
       <div className="psk-thread">
-        {msgs.map((m) => <div key={m.id} className={`psk-msg ${m.sender_role}`}><b>{m.sender_role === 'admin' ? 'Poshak' : 'You'}</b><span>{m.body}</span></div>)}
+        {msgs.map((m) => <div key={m.id} className={`psk-msg ${m.sender_role}`}><b>{m.sender_role === 'admin' ? 'Pohsak' : 'You'}</b><span>{m.body}</span></div>)}
       </div>
       {!closed && (
         <form className="psk-reply" onSubmit={send}>
@@ -102,8 +102,8 @@ export const HelpCenter = ({ orders, startOrderId, onClose }) => {
                   ))}
                   <div className="psk-policy">
                     <b><ShieldCheck size={14} /> Our promise</b>
-                    <p>{settings.claims_policy || 'We acknowledge every complaint within 48 hours and resolve it within 30 days.'}</p>
-                    <p>Grievance officer: {support.grievance_officer || 'Poshak Support'}{` · ${grievanceEmail(support)}`}{` · ${supportPhone(support)}`}</p>
+                    <p>{brandify(settings.claims_policy) || 'We acknowledge every complaint within 48 hours and resolve it within 30 days.'}</p>
+                    <p>Grievance officer: {support.grievance_officer || 'Pohsak Support'}{` · ${grievanceEmail(support)}`}{` · ${supportPhone(support)}`}</p>
                   </div>
                 </>
               )}

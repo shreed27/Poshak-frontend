@@ -30,7 +30,7 @@ export const AdminRecon = () => {
   return (
     <div>
       <div className="an-head" style={{ marginBottom: '.8rem' }}>
-        <div><h3 style={{ margin: 0 }}>Payment reconciliation</h3><p className="ops-muted" style={{ margin: '.2rem 0 0', maxWidth: '62ch' }}>Compares every payment Razorpay captured with what Poshak recorded. Run it daily. Anything “missing in Poshak” is money you received that no order knows about.</p></div>
+        <div><h3 style={{ margin: 0 }}>Payment reconciliation</h3><p className="ops-muted" style={{ margin: '.2rem 0 0', maxWidth: '62ch' }}>Compares every payment Razorpay captured with what Pohsak recorded. Run it daily. Anything “missing in Pohsak” is money you received that no order knows about.</p></div>
         <div className="an-tools">
           {[[1, 'Last 24 h'], [7, 'Last 7 days'], [30, 'Last 30 days']].map(([d, l]) => <button key={d} className="ops-btn" disabled={!!busy} onClick={() => run(d)}><RefreshCw size={13} className={busy === d ? 'spin' : ''} /> {l}</button>)}
         </div>
@@ -40,7 +40,7 @@ export const AdminRecon = () => {
       <section className="panel flush">
         {runs == null ? <div className="sk" style={{ height: 120 }} /> : runs.length === 0 ? <div className="ch-empty">No reconciliation has been run yet. Click “Last 24 h”.</div> : (
           <div className="tbl-wrap tall"><table className="tbl hover">
-            <thead><tr><th>Run</th><th>Period</th><th className="r">Razorpay</th><th className="r">Poshak</th><th>Result</th></tr></thead>
+            <thead><tr><th>Run</th><th>Period</th><th className="r">Razorpay</th><th className="r">Pohsak</th><th>Result</th></tr></thead>
             <tbody>{runs.map((r) => (
               <React.Fragment key={r.id}>
                 <tr onClick={() => setOpen(open === r.id ? null : r.id)}>
@@ -50,9 +50,9 @@ export const AdminRecon = () => {
                 </tr>
                 {open === r.id && !r.ok && (
                   <tr className="audit-row"><td /><td colSpan="4">
-                    {r.missing_in_db.length > 0 && <><b>Missing in Poshak</b> <small>(Razorpay captured it; no order recorded it — check the webhook and apply it manually)</small><div className="audit-d">{r.missing_in_db.map((x) => <div key={x.id}><code>{x.id}</code><span>{inr2(x.amount)}</span></div>)}</div></>}
-                    {r.missing_at_gateway.length > 0 && <><b style={{ display: 'block', marginTop: '.6rem' }}>Recorded by Poshak but not at Razorpay</b><div className="audit-d">{r.missing_at_gateway.map((x) => <div key={x.id}><code>{x.id}</code><span>{inr2(x.amount)} · {x.source} {x.ref}</span></div>)}</div></>}
-                    {r.amount_mismatch.length > 0 && <><b style={{ display: 'block', marginTop: '.6rem' }}>Amounts differ</b><div className="audit-d">{r.amount_mismatch.map((x) => <div key={x.id}><code>{x.id}</code><span>Razorpay {inr2(x.gateway)} · Poshak {inr2(x.ours)}</span></div>)}</div></>}
+                    {r.missing_in_db.length > 0 && <><b>Missing in Pohsak</b> <small>(Razorpay captured it; no order recorded it — check the webhook and apply it manually)</small><div className="audit-d">{r.missing_in_db.map((x) => <div key={x.id}><code>{x.id}</code><span>{inr2(x.amount)}</span></div>)}</div></>}
+                    {r.missing_at_gateway.length > 0 && <><b style={{ display: 'block', marginTop: '.6rem' }}>Recorded by Pohsak but not at Razorpay</b><div className="audit-d">{r.missing_at_gateway.map((x) => <div key={x.id}><code>{x.id}</code><span>{inr2(x.amount)} · {x.source} {x.ref}</span></div>)}</div></>}
+                    {r.amount_mismatch.length > 0 && <><b style={{ display: 'block', marginTop: '.6rem' }}>Amounts differ</b><div className="audit-d">{r.amount_mismatch.map((x) => <div key={x.id}><code>{x.id}</code><span>Razorpay {inr2(x.gateway)} · Pohsak {inr2(x.ours)}</span></div>)}</div></>}
                   </td></tr>
                 )}
               </React.Fragment>

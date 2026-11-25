@@ -26,7 +26,7 @@ export const PublicTrack = ({ token }) => {
   const wrap = (children) => (
     <div style={{ minHeight: '100vh', background: '#f4f5f7', fontFamily: 'Inter, system-ui, sans-serif' }}>
       <div style={{ maxWidth: 480, margin: '0 auto', padding: '1rem' }}>
-        <div style={{ fontFamily: 'Playfair Display, serif', fontStyle: 'italic', fontWeight: 800, fontSize: '1.6rem', margin: '.4rem 0 1rem' }}>Poshak<span style={{ color: '#fa5929' }}>.</span></div>
+        <div style={{ fontFamily: 'Playfair Display, serif', fontStyle: 'italic', fontWeight: 800, fontSize: '1.6rem', margin: '.4rem 0 1rem' }}>Pohsak<span style={{ color: '#fa5929' }}>.</span></div>
         {children}
         <p style={{ textAlign: 'center', color: '#9ca3af', fontSize: '.74rem', marginTop: '1.2rem' }}>This link shows live status only — no personal details. It stops working once the order is done.</p>
       </div>

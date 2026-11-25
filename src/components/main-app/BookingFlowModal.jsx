@@ -1,9 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Camera, X, Smartphone, CreditCard, Landmark, Wallet, Banknote, Check, Clock, Trash2, Scale } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Camera, X, Smartphone, CreditCard, Landmark, Wallet, Banknote, Check, Trash2, Scale } from 'lucide-react';
 import { useCatalog } from '../../context/CatalogContext';
-import { slotText } from '../../hooks/useSlots';
-import { SlotPicker } from './SlotPicker';
 import { usePaymentsLive } from '../../lib/payments';
 import { isBackendConfigured } from '../../lib/supabase';
 import { useEscape } from '../../lib/useEscape';
@@ -23,7 +21,6 @@ export const PAY_METHODS = [
 export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onClearBasket, activeAddress, onChangeAddress, onConfirmOrder }) => {
   const { services, minCharge } = useCatalog();
   const paymentsLive = usePaymentsLive() && isBackendConfigured;
-  const [slot, setSlot] = useState(null);
   const [method, setMethod] = useState(null);          // null = default (UPI when online works, else COD)
   const [payOpen, setPayOpen] = useState(false);
   const [notes, setNotes] = useState('');
@@ -48,7 +45,7 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onCle
     setPhotos((p) => [...p, ...next]);
   };
 
-  const canPlace = lines.length > 0 && slot && !placing && usable;
+  const canPlace = lines.length > 0 && !placing && usable;
   const place = () => {
     if (!canPlace) return;
     setPlacing(true);
@@ -58,7 +55,7 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onCle
       status: 'active',
       serviceName: lines.map((s) => s.name).join(' + '),
       serviceCategory: lines[0].id,
-      laundromatName: 'Poshak',
+      laundromatName: 'Pohsak',
       laundromatArea: '',
       itemsCount: 0,
       weightKg: '',
@@ -71,9 +68,10 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onCle
       customerPhone: a.phone || '',
       // Price is set by weight at pickup; 1 kg is only a placeholder so the server can create the order.
       serviceItems: lines.map((s) => ({ service_id: s.id, qty: 1, by_weight: true })),
-      pickupSlot: slotText(slot),
-      pickupDate: slot?.date,
-      pickupWindow: slot?.win,
+      // No slots: a delivery partner is assigned straight away and calls the customer to coordinate.
+      pickupSlot: 'As soon as possible',
+      pickupDate: null,
+      pickupWindow: null,
       couponCode: null,
       deliveryEstimate: '',
       placedAt: 'Just now',
@@ -86,7 +84,7 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onCle
       photoFiles: photos.map((p) => p.file),
       steps: [
         { step: 0, label: 'Order placed', time: 'Just now', desc: '', done: true, active: true },
-        { step: 1, label: 'Picked up', time: slotText(slot), desc: '', done: false },
+        { step: 1, label: 'Picked up', time: '', desc: '', done: false },
         { step: 2, label: 'Washing', time: '', desc: '', done: false },
         { step: 3, label: 'Ready', time: '', desc: '', done: false },
         { step: 4, label: 'Out for delivery', time: '', desc: '', done: false },
@@ -97,7 +95,7 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onCle
     onClose();
   };
 
-  const cta = placing ? 'Placing…' : !lines.length ? 'Add a service' : !slot ? 'Pick a pickup slot' : !usable ? 'Choose another way to pay' : 'Place order';
+  const cta = placing ? 'Placing…' : !lines.length ? 'Add a service' : !usable ? 'Choose another way to pay' : 'Place order';
 
   return (
     <div className="qc-sheet-back qc-checkout-back" onClick={onClose}>
@@ -114,7 +112,7 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onCle
         <div className="qc-co-head">
           <button type="button" className="qc-iconbtn" onClick={onClose} aria-label="Back"><ArrowLeft size={18} /></button>
           <button type="button" className="qc-co-where" onClick={onChangeAddress}>
-            <b>{slot ? `Pickup ${slotText(slot).replace(', ', ' · ')}` : 'Choose a pickup slot'}</b>
+            <b>Pickup from your door</b>
             <span><em>{activeAddress.label}</em> · {[activeAddress.flatBuilding, activeAddress.streetArea].filter(Boolean).join(', ')} <ChevronDown size={14} /></span>
           </button>
         </div>
@@ -156,10 +154,6 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onCle
             </div>
           )}
 
-          <div className="qc-card">
-            <div className="qc-card-t"><Clock size={16} /> Pickup slot</div>
-            <SlotPicker value={slot} onChange={setSlot} />
-          </div>
 
           <div className="qc-card">
             <button type="button" className="qc-row" onClick={() => setShowExtras((v) => !v)} aria-expanded={showExtras}>
@@ -204,6 +198,7 @@ export const BookingFlowModal = ({ isOpen, onClose, basket = {}, onToggle, onCle
             <ul>
               <li>No payment now. You pay only for the actual weight.</li>
               <li>{online ? 'You’ll get a payment request in the app as soon as your clothes are weighed.' : 'Pay by cash or UPI when your clothes are delivered.'}</li>
+              <li>A delivery partner is assigned right after you order and calls you before arriving.</li>
               <li>Cancel free any time before pickup from the Orders tab.</li>
             </ul>
           </div>

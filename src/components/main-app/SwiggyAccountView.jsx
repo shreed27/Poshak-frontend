@@ -45,14 +45,14 @@ export const SwiggyAccountView = ({
         exportedAt: new Date().toISOString(),
         statutoryNotice: "Digital Personal Data Protection (DPDP) Act, 2023 - Section 11 Data Principal Access Record",
         dataFiduciary: {
-          name: "Poshak",
+          name: "Pohsak",
           phone: "+91 91610 91144",
           jurisdiction: "Bengaluru, Karnataka, India",
           supportContact: BRAND.email,
           grievanceOfficer: BRAND.email
         },
         dataPrincipal: {
-          name: user?.name || "Poshak Member",
+          name: user?.name || "Pohsak Member",
           email: user?.email || "user@poshak.in",
           picture: user?.picture || null
         },
@@ -85,7 +85,7 @@ export const SwiggyAccountView = ({
     const confirmed = await askConfirm({
       title: 'Delete your data?',
       body: live
-        ? 'We will send an erasure request for your Poshak account to our grievance officer and clear this device. Open orders and records we must keep by law (such as tax invoices) are handled as the law requires.'
+        ? 'We will send an erasure request for your Pohsak account to our grievance officer and clear this device. Open orders and records we must keep by law (such as tax invoices) are handled as the law requires.'
         : 'This erases your profile, addresses, orders and wallet records on this device.',
       ok: 'Delete my data', cancel: 'Keep', danger: true
     });
@@ -94,7 +94,7 @@ export const SwiggyAccountView = ({
       ['poshak_orders', 'poshak_cart', 'poshak_addresses', 'poshak_wallet', 'poshak_user'].forEach((k) => localStorage.removeItem(k));
       if (live) {
         const to = grievanceEmail(support);
-        const body = `Please erase the personal data held for my Poshak account.\n\nAccount email: ${user?.email || ''}\nName: ${user?.name || ''}\nRequested on: ${new Date().toLocaleString('en-IN')}`;
+        const body = `Please erase the personal data held for my Pohsak account.\n\nAccount email: ${user?.email || ''}\nName: ${user?.name || ''}\nRequested on: ${new Date().toLocaleString('en-IN')}`;
         window.location.href = `mailto:${to}?subject=${encodeURIComponent('Data erasure request (DPDP Act 2023)')}&body=${encodeURIComponent(body)}`;
         await showMessage('Send the email to finish', 'Your email app opens with the request. Please send it. This device has been cleared and you will be signed out.');
       } else {
@@ -121,7 +121,7 @@ export const SwiggyAccountView = ({
       <div className="qc-profile">
         {user?.picture ? <img src={user.picture} alt="" className="qc-avatar" referrerPolicy="no-referrer" /> : <span className="qc-avatar">{initials}</span>}
         <div style={{ minWidth: 0 }}>
-          <h2>{user?.name || 'Poshak member'}</h2>
+          <h2>{user?.name || 'Pohsak member'}</h2>
           <p>{user?.email}</p>
         </div>
       </div>
@@ -176,7 +176,7 @@ export const SwiggyAccountView = ({
       </div>
 
       <div className="qc-acc-group" style={{ marginTop: 16 }}>
-        <Row icon={Info} title="About Poshak" onClick={onBackToLanding} />
+        <Row icon={Info} title="About Pohsak" onClick={onBackToLanding} />
         <Row icon={LogOut} title="Sign out" onClick={logout} danger right={<span />} />
       </div>
 

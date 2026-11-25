@@ -34,7 +34,7 @@ const checkout = async (session, opts = {}) => {
       order_id: session.razorpay_order_id,
       amount: session.amount,
       currency: 'INR',
-      name: 'Poshak',
+      name: 'Pohsak',
       description: session.order_code,
       // Open straight on the method the customer picked in our checkout (upi | card | netbanking | wallet).
       prefill: { name: session.name, email: session.email, ...(opts.contact ? { contact: opts.contact } : {}), ...(opts.method ? { method: opts.method } : {}) },

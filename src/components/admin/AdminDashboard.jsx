@@ -143,7 +143,7 @@ const Team = ({ myEmail }) => {
     <div className="ops-team">
       <div className="ops-card">
         <h3>How the team signs in</h3>
-        <p className="ops-muted">Everyone uses the normal Poshak Google login. Their Gmail decides where they land: admins go to this dashboard, riders to the rider app, laundromats to the laundry app. Nothing separate to share.</p>
+        <p className="ops-muted">Everyone uses the normal Pohsak Google login. Their Gmail decides where they land: admins go to this dashboard, riders to the rider app, laundromats to the laundry app. Nothing separate to share.</p>
         <div className="ops-linkbox">
           <code>{link}</code>
           <button className="ops-btn" onClick={() => { navigator.clipboard?.writeText(link); setMsg('Link copied'); }}>Copy</button>
@@ -254,10 +254,10 @@ const Dashboard = () => {
         // Also reach the admin when this tab is in the background: a system notification + count in the tab title.
         if (document.hidden) {
           unseen.current += fresh.length;
-          document.title = `(${unseen.current}) New order · Poshak Ops`;
+          document.title = `(${unseen.current}) New order · Pohsak Ops`;
           try {
             if ('Notification' in window && Notification.permission === 'granted') {
-              new Notification('Poshak: new order', { body: `${text}\n${fresh[0].pickupSlot || ''}`, tag: 'poshak-new-order', icon: '/icon-192.png' });
+              new Notification('Pohsak: new order', { body: `${text}\n${fresh[0].pickupSlot || ''}`, tag: 'poshak-new-order', icon: '/icon-192.png' });
             }
           } catch { /* some mobile browsers only allow notifications from a service worker */ }
         }
@@ -340,7 +340,7 @@ const Dashboard = () => {
   return (
     <div className="ops-root">
       <header className="ops-top">
-        <div className="ops-brand">Poshak <span>Ops</span></div>
+        <div className="ops-brand">Pohsak <span>Ops</span></div>
         <div className="ops-top-right">
           <NotificationBell userId={session.user.id} />
           <span className="ops-user">{session.user.email}</span>
@@ -510,7 +510,7 @@ const Dashboard = () => {
 };
 
 export const AdminDashboard = () => (
-  <OpsGate title="Poshak Admin" roles={['admin']} kind="admin">
+  <OpsGate title="Pohsak Admin" roles={['admin']} kind="admin">
     <Dashboard />
   </OpsGate>
 );

@@ -49,9 +49,9 @@ export const LaundyHowItWorks = () => {
               whileHover={{ y: -8, scale: 1.02, boxShadow: "0 20px 40px rgba(0,0,0,0.08)" }}
             >
               <div className="how-number">01</div>
-              <h3 className="how-card-title">Book your slot</h3>
+              <h3 className="how-card-title">Book in the app</h3>
               <p className="how-card-desc">
-                Pick a doorstep pickup slot that suits you. We currently serve SG Palya & Christ University.
+                Add a service and place your order. We currently serve SG Palya & Christ University.
               </p>
             </motion.div>
 
@@ -66,7 +66,7 @@ export const LaundyHowItWorks = () => {
               <div className="how-number">02</div>
               <h3 className="how-card-title">Doorstep collection</h3>
               <p className="how-card-desc">
-                Our verified Poshak rider arrives with waterproof laundry bags to safely collect your items.
+                Our verified Pohsak rider arrives with waterproof laundry bags to safely collect your items.
               </p>
             </motion.div>
           </div>

@@ -11,8 +11,8 @@ export const LaundyFAQ = () => {
 
   const faqs = [
     {
-      q: 'How do I schedule a Poshak pickup?',
-      a: 'Open the app, add your pickup address, choose Wash & Fold or Wash, Fold & Iron, pick a time slot and confirm. A rider is assigned and calls you before arriving. They weigh your clothes in front of you and your final price updates in the app.'
+      q: 'How do I schedule a Pohsak pickup?',
+      a: 'Open the app, add your pickup address, add Wash & Fold or Wash, Fold & Iron and place the order. A rider is assigned and calls you before arriving. They weigh your clothes in front of you and your final price updates in the app.'
     },
     {
       q: 'What does it cost?',
@@ -32,7 +32,7 @@ export const LaundyFAQ = () => {
     },
     {
       q: 'How do I pay?',
-      a: 'Pay on delivery by cash or UPI, or pay online (UPI, cards, netbanking) from your order. You can also use your Poshak wallet balance.'
+      a: 'Pay on delivery by cash or UPI, or pay online (UPI, cards, netbanking) from your order. You can also use your Pohsak wallet balance.'
     }
   ];
 

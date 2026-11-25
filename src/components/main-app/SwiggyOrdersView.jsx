@@ -163,14 +163,14 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
           ) : (
             <div style={{ fontSize: '.84rem', lineHeight: 1.45 }}>
               <b>What happens next</b>
-              <div style={{ color: 'var(--qc-ink-3)', marginTop: 2 }}>We’re assigning a delivery partner. They’ll collect your clothes in your pickup slot and call {order.customerPhone ? `you on ${order.customerPhone}` : 'you'} before arriving.</div>
+              <div style={{ color: 'var(--qc-ink-3)', marginTop: 2 }}>We’re assigning a delivery partner. They’ll collect your clothes and call {order.customerPhone ? `you on ${order.customerPhone}` : 'you'} before arriving.</div>
             </div>
           )}
         </div>
         <div className="psk-detail-card">
           <div className="psk-detail-line"><MapPin size={14} /> <span>{order.pickupAddress}</span></div>
           <div className="psk-detail-line"><ShoppingBag size={14} /> <span>{order.serviceName}{order.finalAmount != null ? ` · ₹${order.totalAmount}` : ' · price after weighing'}</span></div>
-          <div className="psk-detail-line"><Clock size={14} /> <span>Pickup slot: {order.pickupSlot}</span></div>
+          <div className="psk-detail-line"><Clock size={14} /> <span>Pickup: {order.pickupSlot === 'As soon as possible' ? 'as soon as possible; your delivery partner will call you' : order.pickupSlot}</span></div>
         </div>
       </div>
 
@@ -182,8 +182,6 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
       {order.remote && order.deliverySlot && <p className="psk-small" style={{ marginTop: '0.6rem' }}>Delivery: <b>{order.deliverySlot}</b></p>}
       {order.remote && (
         <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap', marginTop: '0.8rem' }}>
-          {['placed', 'captain_assigned'].includes(order.dbStatus) && <button className="psk-btn-ghost" onClick={() => setResched('pickup')}>Change pickup time</button>}
-          {['picked_up', 'cleaning', 'ready', 'out_for_delivery'].includes(order.dbStatus) && <button className="psk-btn-ghost" onClick={() => setResched('delivery')}>{order.deliverySlot ? 'Change' : 'Choose'} delivery time</button>}
           <button className="psk-report-btn" style={{ marginTop: 0 }} onClick={() => onReport(order)}>Report a problem</button>
         </div>
       )}
@@ -194,7 +192,7 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
           <XCircle size={15} /> Cancel order (free before pickup)
         </button>
       )}
-      {p.step >= 1 && <p className="psk-small">Cancellation closes once your bag is picked up. Need help? Call your delivery partner or Poshak support.</p>}
+      {p.step >= 1 && <p className="psk-small">Cancellation closes once your bag is picked up. Need help? Call your delivery partner or Pohsak support.</p>}
     </motion.div>
   );
 };

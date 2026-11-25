@@ -55,7 +55,7 @@ export const LaundyPricing = ({ onOpenBooking }) => {
       badgeClass: 'badge-light-orange',
       price: 'On request',
       unit: '',
-      turnaround: 'quoted per item',
+      turnaround: 'price on request',
       description: 'Suits, sarees, lehengas, hems and fittings. Describe the job, add a photo, and we’ll send you a price.',
       cardTheme: 'pricing-card-light',
       isPopular: false,

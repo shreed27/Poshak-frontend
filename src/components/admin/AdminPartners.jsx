@@ -11,7 +11,7 @@ import { PartnerDocs } from './PartnerDocs';
 import migrationSql from '../../../supabase/migrations/0011_partners.sql?raw';
 
 const siteLink = () => window.location.origin;
-const inviteText = (rider, p) => `Hi ${p.staff.name || ''}, you have been added to Poshak as ${rider ? 'a delivery rider' : 'a laundry partner'}.
+const inviteText = (rider, p) => `Hi ${p.staff.name || ''}, you have been added to Pohsak as ${rider ? 'a delivery rider' : 'a laundry partner'}.
 
 Open ${siteLink()}, tap Login and choose "Continue with Google" using ${p.staff.email}. You will land on your own ${rider ? 'rider' : 'laundry'} dashboard automatically.`;
 const RIDER_ACTIVE = ['captain_assigned', 'picked_up', 'cleaning', 'ready', 'out_for_delivery'];
@@ -250,7 +250,7 @@ const Panel = ({ p, role, orders, rates, onClose, reload, toast }) => {
   const owed = rider ? Number(p.bal.earnings || 0) + Number(p.bal.tips || 0) : Number(p.bal.owed || 0);
   const pr = p.prof || {};
   const lic = expiry(pr.license_expiry), ins = rider ? expiry(pr.insurance_expiry) : null;
-  const upiLink = pr.upi_id && owed > 0 ? `upi://pay?pa=${encodeURIComponent(pr.upi_id)}&pn=${encodeURIComponent(pr.bank_holder || p.staff.name)}&am=${rider ? Number(p.bal.net || 0) : owed}&cu=INR&tn=${encodeURIComponent('Poshak settlement')}` : null;
+  const upiLink = pr.upi_id && owed > 0 ? `upi://pay?pa=${encodeURIComponent(pr.upi_id)}&pn=${encodeURIComponent(pr.bank_holder || p.staff.name)}&am=${rider ? Number(p.bal.net || 0) : owed}&cu=INR&tn=${encodeURIComponent('Pohsak settlement')}` : null;
 
   return (
     <div className="drawer-back" onClick={onClose}>
@@ -519,7 +519,7 @@ export const AdminPartners = ({ role }) => {
 
       <div className="pt-link">
         <Link2 size={15} />
-        <div><b>One sign-in for everyone</b><span>{rider ? 'Riders' : 'Laundromats'} log in the normal Poshak way with Google. Add their Gmail here and the system sends them to their own {rider ? 'rider' : 'laundry'} dashboard automatically — no separate link needed.</span></div>
+        <div><b>One sign-in for everyone</b><span>{rider ? 'Riders' : 'Laundromats'} log in the normal Pohsak way with Google. Add their Gmail here and the system sends them to their own {rider ? 'rider' : 'laundry'} dashboard automatically — no separate link needed.</span></div>
       </div>
 
       <div className="kpi-grid">

@@ -15,7 +15,7 @@ export const LAUNDY_SERVICES = [
       'Delivered folded and packed, with a photo record of what we collected.'
     ],
     testimonial: {
-      quote: 'Poshak has been a lifesaver. My daily laundry is collected from my flat and delivered fresh the next day.',
+      quote: 'Pohsak has been a lifesaver. My daily laundry is collected from my flat and delivered fresh the next day.',
       author: 'Aditya Hegde',
       role: 'Tech Lead'
     }
@@ -47,14 +47,14 @@ export const LAUNDY_SERVICES = [
     tagline: 'Specialist care, priced to the job',
     description: 'Suits, sarees, lehengas, sherwanis, hems and fittings. Tell us what you need, add a photo, and we’ll send you a price — you only pay if you accept.',
     price: 'Price on request',
-    turnaround: 'Quoted per item',
+    turnaround: 'Price on request',
     image: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=800&q=80',
     tags: ['Dry cleaning', 'Alterations', 'Free quote'],
     keyFocus: [
       'Describe the job and add photos in the app — it takes a minute.',
       'We reply with a fixed price and a timeline; nothing is booked until you accept.',
       'Careful handling for silks, zari, suits and delicate fabrics.',
-      'Pickup and delivery are handled the same way as every other Poshak order.'
+      'Pickup and delivery are handled the same way as every other Pohsak order.'
     ],
     testimonial: {
       quote: 'Handed over my wedding sherwani and silk sarees. Returned immaculate. Truly world-class.',

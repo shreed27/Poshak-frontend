@@ -9,8 +9,12 @@ update public.app_settings
         or coalesce(value->>'grievance_email', '') = '' or value->>'grievance_email' ilike '%@poshak.in');
 
 update public.app_settings
-   set value = value || jsonb_build_object('legal_name', 'Poshak')
- where key = 'business' and (value->>'legal_name') ilike '%poshak technologies%';
+   set value = value || jsonb_build_object('legal_name', 'Pohsak', 'trade_name', 'Pohsak')
+ where key = 'business';
+
+-- The brand is spelled "Pohsak".
+update public.app_settings set value = to_jsonb(replace(value #>> '{}', 'Poshak', 'Pohsak'))
+ where key = 'claims_policy' and jsonb_typeof(value) = 'string';
 
 update public.app_settings
    set value = value || jsonb_build_object('email', 'kartikar.j@pohsak.com')

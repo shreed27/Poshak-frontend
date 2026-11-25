@@ -10,7 +10,7 @@ export const SwiggyHeader = ({ user, activeTab, setActiveTab, activeAddress, car
   return (
     <header className="qc-header">
       <div className="qc-header-in">
-        <button type="button" className="qc-logo" onClick={() => setActiveTab('laundry')} aria-label="Poshak home">Poshak<i /></button>
+        <button type="button" className="qc-logo" onClick={() => setActiveTab('laundry')} aria-label="Pohsak home">Pohsak<i /></button>
         <button type="button" className={`qc-addr ${empty ? 'empty' : ''}`} onClick={onOpenLocation} aria-label="Change pickup address">
           <span className="qc-addr-top">{empty ? <MapPin size={15} /> : null}{empty ? 'Set location' : activeAddress.label}<ChevronDown size={15} strokeWidth={2.6} /></span>
           <span className="qc-addr-sub">{sub}</span>

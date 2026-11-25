@@ -39,7 +39,7 @@ export const invoiceHtml = (inv) => {
     <tr><td>SGST @ ${Number(inv.gst_rate) / 2}%</td><td class="r">${inr(inv.sgst)}</td></tr>` : ''}
     <tr class="grand"><td>Total</td><td class="r">${inr(inv.total)}</td></tr>
   </table>
-  <p class="muted" style="margin-top:28px">This is a computer-generated ${tax ? 'invoice' : 'receipt'} and needs no signature. Thank you for choosing ${esc(s.trade_name || 'Poshak')}.</p>
+  <p class="muted" style="margin-top:28px">This is a computer-generated ${tax ? 'invoice' : 'receipt'} and needs no signature. Thank you for choosing ${esc(s.trade_name || 'Pohsak')}.</p>
   <script>window.onload=()=>setTimeout(()=>window.print(),300)</script>
 </body></html>`;
 };

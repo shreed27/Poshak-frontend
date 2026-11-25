@@ -119,9 +119,9 @@ export const getPickupSlots = (now = new Date()) => {
 
 // ---- Demo-mode captains and order enrichment ------------------------------
 export const RIDERS = [
-  { name: 'Vikram Singh', phone: '+91 98765 43210', vehicle: 'Poshak EV-12', rating: '4.9 ★', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' },
-  { name: 'Imran Khan', phone: '+91 98450 11223', vehicle: 'Poshak EV-07', rating: '4.8 ★', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' },
-  { name: 'Suresh Kumar', phone: '+91 99001 55667', vehicle: 'Poshak EV-21', rating: '4.9 ★', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80' }
+  { name: 'Vikram Singh', phone: '+91 98765 43210', vehicle: 'Pohsak EV-12', rating: '4.9 ★', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' },
+  { name: 'Imran Khan', phone: '+91 98450 11223', vehicle: 'Pohsak EV-07', rating: '4.8 ★', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' },
+  { name: 'Suresh Kumar', phone: '+91 99001 55667', vehicle: 'Pohsak EV-21', rating: '4.9 ★', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80' }
 ];
 
 // Where the simulated captain starts from: ~1 km from the customer.

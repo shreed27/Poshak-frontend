@@ -1,6 +1,6 @@
 import { haversineKm } from './geo';
 
-// The only area Poshak serves right now. Widen radiusKm or add areas here as you expand.
+// The only area Pohsak serves right now. Widen radiusKm or add areas here as you expand.
 export const SERVICE_AREA = {
   name: 'SG Palya & Christ University',
   short: 'SG Palya / Christ Univ.',

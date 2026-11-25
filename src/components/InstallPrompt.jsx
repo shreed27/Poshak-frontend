@@ -4,7 +4,7 @@ import { Download, Share, X } from 'lucide-react';
 const isStandalone = () => window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
 const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
 
-// "Install Poshak": a small bar on supported browsers (Android/desktop Chrome) and an instruction on iPhone Safari.
+// "Install Pohsak": a small bar on supported browsers (Android/desktop Chrome) and an instruction on iPhone Safari.
 // Hidden once installed, and for a week after the person dismisses it.
 export const InstallPrompt = ({ inline = false }) => {
   const [evt, setEvt] = useState(null);
@@ -25,7 +25,7 @@ export const InstallPrompt = ({ inline = false }) => {
     <div className={`psk-install ${inline ? 'inline' : ''}`}>
       <div className="psk-install-row">
         <span className="psk-install-ic"><Download size={16} /></span>
-        <div><b>Install the Poshak app</b><small>Faster, full screen, and live order alerts</small></div>
+        <div><b>Install the Pohsak app</b><small>Faster, full screen, and live order alerts</small></div>
         <button className="psk-install-btn" onClick={install}>{evt ? 'Install' : 'How'}</button>
         {!inline && <button className="psk-install-x" onClick={dismiss} aria-label="Dismiss"><X size={15} /></button>}
       </div>

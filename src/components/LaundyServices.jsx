@@ -45,7 +45,7 @@ export const LaundyServices = ({ onSelectService, onOpenBooking }) => {
       id: 'pickup-delivery',
       title: 'Pickup & Delivery',
       description: 'A captain collects from your door and brings your clothes back, with live tracking and an arrival time.',
-      tags: ['Live GPS tracking', 'Pick your time slot', 'Pay on delivery'],
+      tags: ['Free pickup & delivery', 'Partner calls before arriving', 'Pay after weighing'],
       price: 'Included',
       image: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1200&q=85',
       gridClass: 'bento-bottom-wide',

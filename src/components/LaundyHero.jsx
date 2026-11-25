@@ -63,14 +63,14 @@ export const LaundyHero = ({ onScrollToServices, onOpenBooking }) => {
           </div>
         </motion.div>
 
-        {/* Huge Bottom Watermark "poshak" */}
+        {/* Huge Bottom Watermark "pohsak" */}
         <motion.div 
           className="laundy-giant-watermark-wrap"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="laundy-giant-watermark-text">poshak</span>
+          <span className="laundy-giant-watermark-text">pohsak</span>
         </motion.div>
       </div>
     </section>

@@ -116,7 +116,7 @@ const Cleaner = () => {
     const incoming = new Set(list.filter((j) => j.status === 'picked_up').map((j) => j.id));
     if (seen.current) {
       const fresh = [...incoming].filter((id) => !seen.current.has(id));
-      if (fresh.length) { alertStaff('Poshak: new order to receive', `${fresh.length} bag${fresh.length > 1 ? 's' : ''} on the way to you`); setFlash(`${fresh.length} new order${fresh.length > 1 ? 's' : ''} to receive`); setTimeout(() => setFlash(''), 6000); }
+      if (fresh.length) { alertStaff('Pohsak: new order to receive', `${fresh.length} bag${fresh.length > 1 ? 's' : ''} on the way to you`); setFlash(`${fresh.length} new order${fresh.length > 1 ? 's' : ''} to receive`); setTimeout(() => setFlash(''), 6000); }
     }
     seen.current = incoming;
     setJobs(list);
@@ -170,7 +170,7 @@ const Cleaner = () => {
   return (
     <div className="ops-root">
       <header className="ops-top">
-        <div className="ops-brand">Poshak <span>Laundry</span></div>
+        <div className="ops-brand">Pohsak <span>Laundry</span></div>
         <div className="ops-top-right">
           <NotificationBell userId={session.user.id} />
           <span className="ops-user">{profile?.business_name || session.user.email}</span>
@@ -300,7 +300,7 @@ const Cleaner = () => {
 };
 
 export const CleanerApp = () => (
-  <OpsGate title="Poshak Laundry" roles={['cleaner']} kind="laundry">
+  <OpsGate title="Pohsak Laundry" roles={['cleaner']} kind="laundry">
     <Cleaner />
   </OpsGate>
 );

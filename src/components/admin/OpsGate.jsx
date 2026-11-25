@@ -35,9 +35,9 @@ export const SetupHelp = ({ title }) => (
 
 // Guards the staff screens: backend configured → signed in → right role.
 const KIND = {
-  admin: { Icon: LayoutDashboard, who: 'an admin', blurb: 'Sign in with the Google account of a Poshak admin to manage orders, partners, prices and money.' },
-  rider: { Icon: Bike, who: 'a rider', blurb: 'Sign in with the Google account (Gmail) the Poshak admin added for you. You will see your jobs, earnings and profile.' },
-  laundry: { Icon: Shirt, who: 'a laundry partner', blurb: 'Sign in with the Google account (Gmail) the Poshak admin added for your laundry. You will see incoming orders, your queue and earnings.' }
+  admin: { Icon: LayoutDashboard, who: 'an admin', blurb: 'Sign in with the Google account of a Pohsak admin to manage orders, partners, prices and money.' },
+  rider: { Icon: Bike, who: 'a rider', blurb: 'Sign in with the Google account (Gmail) the Pohsak admin added for you. You will see your jobs, earnings and profile.' },
+  laundry: { Icon: Shirt, who: 'a laundry partner', blurb: 'Sign in with the Google account (Gmail) the Pohsak admin added for your laundry. You will see incoming orders, your queue and earnings.' }
 };
 
 export const OpsGate = ({ title, roles, children, kind }) => {
@@ -55,7 +55,7 @@ export const OpsGate = ({ title, roles, children, kind }) => {
         <AuthErrorNote message={authError} />
         <p>{K.blurb}</p>
         <GoogleButton hash={window.location.hash} />
-        <p className="ops-muted" style={{ marginTop: '.8rem', fontSize: '.78rem' }}>Can’t sign in? Ask your Poshak admin to add your Gmail as {K.who}.</p>
+        <p className="ops-muted" style={{ marginTop: '.8rem', fontSize: '.78rem' }}>Can’t sign in? Ask your Pohsak admin to add your Gmail as {K.who}.</p>
       </Card>
     );
   }
@@ -67,7 +67,7 @@ export const OpsGate = ({ title, roles, children, kind }) => {
         <p>
           <b>{session.user.email}</b> is signed in as <b>{role === 'customer' ? 'a customer' : role}</b>.
           {role === 'customer'
-            ? ` Ask the Poshak admin to add this Gmail as ${K.who}, or to reinstate it if your access was paused.`
+            ? ` Ask the Pohsak admin to add this Gmail as ${K.who}, or to reinstate it if your access was paused.`
             : ` This page needs: ${roles.join(' or ')}.`}
         </p>
         <div className="ops-row">

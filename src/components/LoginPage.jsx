@@ -190,7 +190,7 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
           <span>Back to Home</span>
         </button>
         <div className="login-brand-logo-wrap" onClick={onBackToHome}>
-          <span className="login-brand-logo">Poshak</span>
+          <span className="login-brand-logo">Pohsak</span>
         </div>
         <div className="login-top-city-tag">
           <span className="live-dot-pulse"></span>
@@ -210,7 +210,7 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
           <div className="login-visual-backdrop">
             <img 
               src="/hero-specialist.jpg" 
-              alt="Poshak Master Garment Specialist" 
+              alt="Pohsak Master Garment Specialist" 
               className="login-visual-bg-img"
             />
             <div className="login-visual-gradient-mask"></div>
@@ -451,9 +451,9 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
               <>
                 <div className="login-card-header">
                   <span className="login-welcome-tag">START YOUR PICKUP</span>
-                  <h2 className="login-card-title">Welcome to Poshak</h2>
+                  <h2 className="login-card-title">Welcome to Pohsak</h2>
                   <p className="login-card-desc">
-                    Sign in to schedule your pickup window and track your courier live.
+                    Sign in to book a doorstep pickup and follow your order.
                   </p>
 
                   {bookingService && (
@@ -513,7 +513,7 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
                       style={{ marginTop: '2px', accentColor: '#fa5929', width: '16px', height: '16px', flexShrink: 0 }}
                     />
                     <span>
-                      I agree to Poshak's{' '}
+                      I agree to Pohsak's{' '}
                       <button 
                         type="button" 
                         onClick={() => setActiveLegalModal('terms')} 

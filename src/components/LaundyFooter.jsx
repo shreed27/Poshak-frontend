@@ -65,7 +65,7 @@ export const LaundyFooter = ({ onNavClick, onOpenBooking }) => {
         <div className="footer-middle-grid">
           {/* Col 1: Brand & Tagline */}
           <div className="footer-brand-col">
-            <span className="footer-brand-serif">Poshak</span>
+            <span className="footer-brand-serif">Pohsak</span>
             <p className="footer-brand-desc">
               Doorstep laundry in Bengaluru, priced by the kilo. Pickup and delivery around {areaName}.
             </p>
@@ -104,7 +104,7 @@ export const LaundyFooter = ({ onNavClick, onOpenBooking }) => {
 
         {/* Copyright Line & DPDP Statutory Links */}
         <div className="footer-copyright-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <span>© {new Date().getFullYear()} <span className="text-orange">Poshak</span>. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} <span className="text-orange">Pohsak</span>. All rights reserved.</span>
           <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.82rem', flexWrap: 'wrap' }}>
             <button 
               type="button" 
@@ -146,7 +146,7 @@ export const LaundyFooter = ({ onNavClick, onOpenBooking }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            Poshak
+            Pohsak
           </motion.h1>
         </div>
       </div>

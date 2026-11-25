@@ -21,7 +21,7 @@ const Detail = ({ t, onChange }) => {
       <div className="ops-order-top"><h3>{t.ticket_no}</h3><span className={`ops-badge b-${t.status === 'resolved' ? 'delivered' : t.status === 'rejected' ? 'cancelled' : 'placed'}`}>{t.status.replace('_', ' ')}</span></div>
       <p className="ops-line"><b>{CATEGORIES.find((c) => c[0] === t.category)?.[1]}</b> · order {t.order_code} · {t.customer_name || t.customer_email}</p>
       <p className="ops-line">{!t.ack_at && !closed ? `Acknowledge: ${left(t.due_ack_at)}` : ''} {!closed ? ` · Resolve: ${left(t.due_resolve_at)}` : ''}</p>
-      <div className="ops-thread">{msgs.map((m) => <div key={m.id} className={`ops-msg ${m.sender_role}`}><b>{m.sender_role === 'admin' ? 'Poshak' : 'Customer'}</b> {m.body}</div>)}</div>
+      <div className="ops-thread">{msgs.map((m) => <div key={m.id} className={`ops-msg ${m.sender_role}`}><b>{m.sender_role === 'admin' ? 'Pohsak' : 'Customer'}</b> {m.body}</div>)}</div>
       {!closed && (
         <>
           <form className="ops-addform" onSubmit={(e) => { e.preventDefault(); act(() => supabase.rpc('ticket_reply', { p_ticket: t.id, p_body: reply })).then(() => setReply('')); }}>

@@ -14,17 +14,17 @@ export const StaffPortal = () => {
     if (home) window.location.hash = home;
   }, [session, role, roleReady]);
 
-  if (!isBackendConfigured) return <SetupHelp title="Poshak Team" />;
+  if (!isBackendConfigured) return <SetupHelp title="Pohsak Team" />;
   if (!authReady || (session && !roleReady)) return <Card><SlowLoading /></Card>;
 
   if (!session) {
     return (
       <Card>
-        <h2>Poshak Team</h2>
+        <h2>Pohsak Team</h2>
         <AuthErrorNote message={authError} />
-        <p>Delivery partners and the Poshak team sign in here with Google. You will be taken to the right screen automatically.</p>
+        <p>Delivery partners and the Pohsak team sign in here with Google. You will be taken to the right screen automatically.</p>
         <GoogleButton hash="#/staff" />
-        <p className="ops-muted" style={{ marginTop: '0.75rem' }}>Customer? <a href="#/">Open the Poshak app</a></p>
+        <p className="ops-muted" style={{ marginTop: '0.75rem' }}>Customer? <a href="#/">Open the Pohsak app</a></p>
       </Card>
     );
   }

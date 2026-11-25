@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }) => {
         setUser((prev) => ({
           ...(prev || {}),
           id: sess.user.id,
-          name: m.full_name || m.name || prev?.name || 'Poshak Member',
+          name: m.full_name || m.name || prev?.name || 'Pohsak Member',
           email: sess.user.email,
           picture: m.avatar_url || m.picture || prev?.picture,
           isGoogleAuth: true,
@@ -113,7 +113,7 @@ export const AuthProvider = ({ children }) => {
   const loginWithGooglePayload = (profileData) => {
     if (supabase) return false;                        // real backend: only a Supabase session can sign anyone in
     setUser({
-      name: profileData.name || 'Poshak Member',
+      name: profileData.name || 'Pohsak Member',
       email: profileData.email || 'user@gmail.com',
       picture: profileData.picture || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80',
       isGoogleAuth: true,
@@ -129,7 +129,7 @@ export const AuthProvider = ({ children }) => {
       email: customEmail,
       picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
       isGoogleAuth: true,
-      membershipTier: 'Poshak Gold Pass',
+      membershipTier: 'Pohsak Gold Pass',
       walletBalance: 450,
       joinedDate: 'Joined Oct 2026'
     });

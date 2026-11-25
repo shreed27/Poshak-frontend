@@ -1,11 +1,11 @@
-/* Poshak service worker: push notifications (and, later, offline shell). */
+/* Pohsak service worker: push notifications (and, later, offline shell). */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', (event) => {
   let d = {};
-  try { d = event.data ? event.data.json() : {}; } catch { d = { title: 'Poshak', text: event.data && event.data.text() }; }
-  event.waitUntil(self.registration.showNotification(d.title || 'Poshak', {
+  try { d = event.data ? event.data.json() : {}; } catch { d = { title: 'Pohsak', text: event.data && event.data.text() }; }
+  event.waitUntil(self.registration.showNotification(d.title || 'Pohsak', {
     body: d.text || '',
     icon: '/icon.svg',
     badge: '/icon.svg',

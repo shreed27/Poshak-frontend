@@ -2,15 +2,12 @@ import React from 'react';
 import { Clock, Check } from 'lucide-react';
 import { useT } from '../../i18n';
 import { useCatalog } from '../../context/CatalogContext';
-import { useSlots } from '../../hooks/useSlots';
 import { getProgress, statusCopy } from '../../lib/orderEngine';
 import { BRAND, telHref, supportPhone } from '../../lib/brand';
 
 export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, onToggle, onRequestQuote, now = Date.now() }) => {
   const { t } = useT();
   const { services, quoteServices, minCharge, support } = useCatalog();
-  const days = useSlots();
-  const next = days.flatMap((d) => d.slots).find((s) => !s.full);
   const live = activeOrder ? statusCopy(activeOrder, getProgress(activeOrder, now)) : null;
 
   return (
@@ -19,8 +16,8 @@ export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, o
       <section className="qc-eta">
         <div className="qc-eta-ic"><Clock size={20} strokeWidth={2.4} /></div>
         <div>
-          <div className="qc-eta-k">Next pickup</div>
-          <div className="qc-eta-v">{next ? `${next.day}, ${next.label}` : 'All slots are full'}</div>
+          <div className="qc-eta-k">Doorstep laundry</div>
+          <div className="qc-eta-v">Free pickup from your door</div>
         </div>
       </section>
       <div className="qc-perks">
@@ -76,7 +73,7 @@ export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, o
           <div className="qc-sec-head">
             <div>
               <h2 className="qc-h">Dry cleaning & alterations</h2>
-              <p className="qc-sub">Priced per item. Tell us what you need and we send you a price before pickup.</p>
+              <p className="qc-sub">Price on request. Tell us what you need and we send you a price before pickup.</p>
             </div>
           </div>
           <ul className="qc-list">
@@ -102,7 +99,7 @@ export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, o
       <section className="qc-sec">
         <h2 className="qc-h" style={{ marginBottom: 10 }}>How it works</h2>
         <div className="qc-steps">
-          <div className="qc-stepc"><b><i>1</i> Book a slot</b><p>Add services, pick a pickup window and place the order. No payment now.</p></div>
+          <div className="qc-stepc"><b><i>1</i> Add & order</b><p>Add services and place the order. No payment now. A delivery partner is assigned right away.</p></div>
           <div className="qc-stepc"><b><i>2</i> We pick up and weigh</b><p>A delivery partner collects your clothes and weighs them in front of you. Your price shows in the app right away.</p></div>
           <div className="qc-stepc"><b><i>3</i> Delivered back</b><p>Cleaned and returned to your door. Pay by UPI or cash on delivery.</p></div>
         </div>
