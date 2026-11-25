@@ -1,3 +1,4 @@
+import { fixEmail, fixLegalName, BRAND } from './brand';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
@@ -19,10 +20,10 @@ export const invoiceHtml = (inv) => {
   @media print{body{margin:12mm}}
 </style></head><body>
   <div class="row"><div>
-    <h1>${esc(s.legal_name || s.trade_name || 'Poshak')}</h1>
+    <h1>${esc(fixLegalName(s.legal_name || s.trade_name))}</h1>
     <div class="muted">${esc(s.address)}</div>
     ${tax ? `<div>GSTIN: <b>${esc(s.gstin)}</b></div>` : ''}
-    ${s.email ? `<div class="muted">${esc(s.email)} ${esc(s.phone)}</div>` : ''}
+    <div class="muted">${esc(fixEmail(s.email))} ${esc(s.phone || BRAND.phone)}</div>
   </div><div class="r">
     <h1>${tax ? 'Tax Invoice' : 'Receipt'}</h1>
     <div>No: <b>${esc(inv.invoice_no)}</b></div>

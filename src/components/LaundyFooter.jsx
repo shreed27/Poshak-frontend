@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { LegalModal } from './LegalModals';
 import { useCatalog } from '../context/CatalogContext';
-import { supportPhone } from '../lib/brand';
+import { supportPhone, supportEmail } from '../lib/brand';
 import { SERVICE_AREA } from '../lib/serviceArea';
 
 export const LaundyFooter = ({ onNavClick, onOpenBooking }) => {
@@ -12,7 +12,7 @@ export const LaundyFooter = ({ onNavClick, onOpenBooking }) => {
   const area = settings?.service_area || {};
   const areaName = area.name || SERVICE_AREA.name;
   const radius = Number(area.radius_km || SERVICE_AREA.radiusKm);
-  const email = support?.email || 'support@poshak.in';
+  const email = supportEmail(support);
   const phone = supportPhone(support);
   return (
     <footer className="laundy-footer-master-root">

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowRight, ArrowUpRight, Sparkles, User, LogOut, Clock, ShoppingBag } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCatalog } from '../context/CatalogContext';
-import { supportPhone } from '../lib/brand';
+import { supportPhone, supportEmail } from '../lib/brand';
 
 export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -11,7 +11,7 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
   const [isScrolled, setIsScrolled] = useState(false);
   const { user, isAuthenticated, logout, openLoginModal } = useAuth();
   const { support } = useCatalog();
-  const supportEmail = support?.email || 'support@poshak.in';
+  const supportEmailAddr = supportEmail(support);
   const supportPhoneNo = supportPhone(support);
 
   useEffect(() => {
@@ -281,7 +281,7 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
                 <div className="drawer-info-col">
                   <div className="drawer-info-block">
                     <span className="drawer-info-label">General Inquiries:</span>
-                    <a href={`mailto:${supportEmail}`} className="drawer-info-val">{supportEmail}</a>
+                    <a href={`mailto:${supportEmailAddr}`} className="drawer-info-val">{supportEmailAddr}</a>
                   </div>
 
                   {supportPhoneNo && (

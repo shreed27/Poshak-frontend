@@ -15,6 +15,7 @@ import {
   Download
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BRAND } from '../lib/brand';
 
 export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
   // 'dpdp' | 'terms' | 'grievance' | 'rights'
@@ -141,7 +142,7 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
               <p>
                 <strong>Poshak</strong> ("Poshak", "we", "us", or "our")<br />
                 Bengaluru, Karnataka, India · Phone: <code>+91 91610 91144</code><br />
-                Corporate Contact: <code>privacy@poshak.in</code> | Grievance Contact: <code>grievance@poshak.in</code>
+                Contact: <code>{BRAND.email}</code>
               </p>
 
               <h4 style={{ fontSize: '1rem', fontWeight: '800', color: '#111', marginTop: '1.25rem' }}>
@@ -288,7 +289,7 @@ export const LegalModal = ({ isOpen, onClose, initialTab = 'dpdp' }) => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.82rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                     <Mail size={15} color="#ea580c" />
-                    <span><strong>Email:</strong> <code>grievance@poshak.in</code> (Statutory turn-around: Within 7 business days)</span>
+                    <span><strong>Email:</strong> <code>{BRAND.email}</code> (Statutory turn-around: Within 7 business days)</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                     <MapPin size={15} color="#ea580c" />

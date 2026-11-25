@@ -1,7 +1,13 @@
-// Business identity. Admin → Prices & settings → Support overrides the phone if one is saved there.
+// Business identity. Admin → Prices & settings can override phone/email; anything still pointing at the old
+// poshak.in addresses (which have no mailbox) or the old company name is corrected here, so customers never see it.
 export const BRAND = {
   name: 'Poshak',
   phone: '+91 91610 91144',
+  email: 'kartikar.j@pohsak.com',
 };
 export const telHref = (p) => `tel:${String(p).replace(/[^+\d]/g, '')}`;
+export const fixEmail = (e) => (!e || /@poshak\.in$/i.test(String(e).trim()) ? BRAND.email : String(e).trim());
+export const fixLegalName = (n) => (!n || /poshak\s+technologies|pvt\.?\s*ltd|private\s+limited/i.test(n) ? BRAND.name : n);
 export const supportPhone = (support) => (support?.phone || '').trim() || BRAND.phone;
+export const supportEmail = (support) => fixEmail(support?.email);
+export const grievanceEmail = (support) => fixEmail(support?.grievance_email || support?.email);

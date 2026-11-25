@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MapPin, Plus, LogOut, Trash2, ShieldCheck, Download, FileText, ChevronRight, LifeBuoy, Phone, Info } from 'lucide-react';
-import { telHref, supportPhone } from '../../lib/brand';
+import { telHref, supportPhone, grievanceEmail, BRAND } from '../../lib/brand';
 import { NotificationPrefs } from './NotificationPrefs';
 import { WalletCard } from './WalletCard';
 import { ReferralAndPlans } from './ReferralAndPlans';
@@ -48,8 +48,8 @@ export const SwiggyAccountView = ({
           name: "Poshak",
           phone: "+91 91610 91144",
           jurisdiction: "Bengaluru, Karnataka, India",
-          supportContact: "privacy@poshak.in",
-          grievanceOfficer: "grievance@poshak.in"
+          supportContact: BRAND.email,
+          grievanceOfficer: BRAND.email
         },
         dataPrincipal: {
           name: user?.name || "Poshak Member",
@@ -76,7 +76,7 @@ export const SwiggyAccountView = ({
       downloadAnchor.remove();
     } catch (err) {
       console.error("Failed to export data:", err);
-      showMessage("Could not download your data", "Please try again, or email privacy@poshak.in.");
+      showMessage("Could not download your data", `Please try again, or email ${BRAND.email}.`);
     }
   };
 
@@ -93,7 +93,7 @@ export const SwiggyAccountView = ({
     try {
       ['poshak_orders', 'poshak_cart', 'poshak_addresses', 'poshak_wallet', 'poshak_user'].forEach((k) => localStorage.removeItem(k));
       if (live) {
-        const to = support?.grievance_email || support?.email || 'grievance@poshak.in';
+        const to = grievanceEmail(support);
         const body = `Please erase the personal data held for my Poshak account.\n\nAccount email: ${user?.email || ''}\nName: ${user?.name || ''}\nRequested on: ${new Date().toLocaleString('en-IN')}`;
         window.location.href = `mailto:${to}?subject=${encodeURIComponent('Data erasure request (DPDP Act 2023)')}&body=${encodeURIComponent(body)}`;
         await showMessage('Send the email to finish', 'Your email app opens with the request. Please send it. This device has been cleared and you will be signed out.');
@@ -171,7 +171,7 @@ export const SwiggyAccountView = ({
         <Row icon={Download} title="Download my data" sub="Your profile, orders and addresses as a file" onClick={handleExportData} />
         <Row icon={FileText} title="Privacy notice" onClick={() => setActiveLegalTab('dpdp')} />
         <Row icon={FileText} title="Terms of service" onClick={() => setActiveLegalTab('terms')} />
-        <Row icon={ShieldCheck} title="Grievance officer" sub={support?.grievance_email || 'grievance@poshak.in'} onClick={() => setActiveLegalTab('grievance')} />
+        <Row icon={ShieldCheck} title="Grievance officer" sub={grievanceEmail(support)} onClick={() => setActiveLegalTab('grievance')} />
         <Row icon={Trash2} title="Delete my data" sub="Ask us to erase your account" onClick={handleErasureRequest} danger />
       </div>
 
