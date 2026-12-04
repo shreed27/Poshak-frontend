@@ -8,7 +8,7 @@ import { SERVICE_AREA } from '../lib/serviceArea';
 export const LaundyFooter = ({ onNavClick, onOpenBooking }) => {
   const [activeLegalTab, setActiveLegalTab] = useState(null);
   // Contact details and the service area come from Admin → Prices & settings, so the website never shows made-up ones.
-  const { support, settings } = useCatalog();
+  const { support, settings, orderingOpen, settingsLoaded } = useCatalog();
   const area = settings?.service_area || {};
   const areaName = area.name || SERVICE_AREA.name;
   const radius = Number(area.radius_km || SERVICE_AREA.radiusKm);
@@ -53,7 +53,7 @@ export const LaundyFooter = ({ onNavClick, onOpenBooking }) => {
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
             >
-              Get Started
+              {settingsLoaded && !orderingOpen ? 'Join the waitlist' : 'Get Started'}
             </motion.button>
           </motion.div>
         </div>

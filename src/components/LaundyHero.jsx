@@ -4,7 +4,8 @@ import { ArrowRight, ShieldCheck, Zap, Star } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 
 export const LaundyHero = ({ onScrollToServices, onOpenBooking }) => {
-  const { services } = useCatalog();
+  const { services, orderingOpen, settingsLoaded } = useCatalog();
+  const waitlist = settingsLoaded && !orderingOpen;
   return (
     <section id="home" className="laundy-hero-section">
       {/* Main Full-Bleed Background Image */}
@@ -30,12 +31,13 @@ export const LaundyHero = ({ onScrollToServices, onOpenBooking }) => {
           transition={{ type: "spring", stiffness: 180, damping: 22, delay: 0.2 }}
         >
           {/* Real prices from the live catalogue (no made-up testimonials). */}
+          {waitlist && <div className="laundy-hero-soon">Launching soon in Bengaluru</div>}
           <h1 className="laundy-hero-h1">Laundry, picked up and delivered.</h1>
           <p className="laundy-hero-left-quote">
             {services.length ? services.map((x) => `${x.name} ${x.price}`).join(' · ') : 'Wash & Fold · Wash, Fold & Iron'}. Weighed at your door, free pickup and delivery, pay after delivery.
           </p>
           <div className="laundy-hero-ctas">
-            <button type="button" className="laundy-hero-cta primary" onClick={onOpenBooking}>Schedule pickup <ArrowRight size={16} /></button>
+            <button type="button" className="laundy-hero-cta primary" onClick={onOpenBooking}>{waitlist ? 'Join the waitlist' : 'Schedule pickup'} <ArrowRight size={16} /></button>
             <button type="button" className="laundy-hero-cta" onClick={onScrollToServices}>See prices</button>
           </div>
         </motion.div>

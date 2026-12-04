@@ -10,7 +10,8 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
   const [timeString, setTimeString] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const { user, isAuthenticated, logout, openLoginModal } = useAuth();
-  const { support } = useCatalog();
+  const { support, orderingOpen, settingsLoaded } = useCatalog();
+  const ctaLabel = settingsLoaded && !orderingOpen ? 'Join waitlist' : 'Schedule Pickup';
   const supportEmailAddr = supportEmail(support);
   const supportPhoneNo = supportPhone(support);
 
@@ -148,7 +149,7 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
                 whileHover={{ scale: 1.04, backgroundColor: '#fa5929' }}
                 whileTap={{ scale: 0.96 }}
               >
-                <span>Schedule Pickup</span>
+                <span>{ctaLabel}</span>
                 <ArrowRight size={13} />
               </motion.button>
 
@@ -336,7 +337,7 @@ export const LaundyNavbar = ({ activeTab, setActiveTab, onOpenBooking, onOpenApp
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                     >
-                      <span>Schedule Pickup</span>
+                      <span>{ctaLabel}</span>
                       <ArrowRight size={16} />
                     </motion.button>
                   </div>

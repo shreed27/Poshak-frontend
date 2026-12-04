@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, MapPin, Phone, Navigation, RefreshCw, LogOut, UserCheck, ChevronRight, XCircle, LayoutDashboard, ShoppingBag, Users, Wallet, LifeBuoy, Bike, Shirt, Radar, Activity, FileQuestion, Settings, ScrollText, UserCog, Search, Download, RotateCcw } from 'lucide-react';
+import { Bell, MapPin, Phone, Navigation, RefreshCw, LogOut, UserCheck, ChevronRight, XCircle, LayoutDashboard, ShoppingBag, Users, Wallet, LifeBuoy, Bike, Shirt, Radar, Activity, FileQuestion, Settings, ScrollText, UserCog, Search, Download, RotateCcw, ListChecks } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../context/AuthContext';
 import { withSecrets, subscribeOrders } from '../../lib/ordersApi';
@@ -23,6 +23,7 @@ import { AdminFinance } from './AdminFinance';
 import { AdminAudit } from './AdminAudit';
 import { RefundDialog } from './RefundDialog';
 import { useCustomerPhotos } from '../../lib/photos';
+import { AdminWaitlist } from './AdminWaitlist';
 
 // Photos the customer attached when booking (stored privately under the order's id).
 const CustomerPhotos = ({ order }) => {
@@ -226,7 +227,7 @@ const OrderChecks = ({ order }) => {
 };
 
 const NAV = [
-  ['overview', 'Overview', LayoutDashboard], ['orders', 'Orders', ShoppingBag], ['quotes', 'Quotes', FileQuestion], ['live', 'Live map', Radar], ['customers', 'Customers', Users], ['riders', 'Riders', Bike], ['laundromats', 'Laundromats', Shirt],
+  ['overview', 'Overview', LayoutDashboard], ['waitlist', 'Waitlist', ListChecks], ['orders', 'Orders', ShoppingBag], ['quotes', 'Quotes', FileQuestion], ['live', 'Live map', Radar], ['customers', 'Customers', Users], ['riders', 'Riders', Bike], ['laundromats', 'Laundromats', Shirt],
   ['finance', 'Finance', Wallet], ['tickets', 'Complaints', LifeBuoy], ['settings', 'Prices & settings', Settings], ['audit', 'Audit log', ScrollText], ['system', 'System health', Activity], ['team', 'Team & admins', UserCog]
 ];
 
@@ -393,7 +394,7 @@ const Dashboard = () => {
       {error && <div className="ops-error">{error}</div>}
 
       {okMsg && <div className="ops-ok-bar" onClick={() => setOkMsg('')}>{okMsg}</div>}
-      {view === 'quotes' ? <AdminQuotes onCount={setQuoteCount} /> : view === 'system' ? <AdminSystem /> : view === 'live' ? <AdminLive /> : view === 'overview' ? <AdminAnalytics /> : view === 'customers' ? <AdminCustomers /> : view === 'finance' ? <AdminFinance /> : view === 'audit' ? <AdminAudit /> : view === 'team' ? <Team myEmail={session.user.email} canEdit={access === 'full'} /> : view === 'settings' ? <AdminSettings /> : view === 'tickets' ? <AdminTickets onCount={setTicketCount} /> : view === 'riders' ? <AdminPartners role="captain" /> : view === 'laundromats' ? <AdminPartners role="cleaner" /> : (<>
+      {view === 'waitlist' ? <AdminWaitlist canEdit={access === 'full'} /> : view === 'quotes' ? <AdminQuotes onCount={setQuoteCount} /> : view === 'system' ? <AdminSystem /> : view === 'live' ? <AdminLive /> : view === 'overview' ? <AdminAnalytics /> : view === 'customers' ? <AdminCustomers /> : view === 'finance' ? <AdminFinance /> : view === 'audit' ? <AdminAudit /> : view === 'team' ? <Team myEmail={session.user.email} canEdit={access === 'full'} /> : view === 'settings' ? <AdminSettings /> : view === 'tickets' ? <AdminTickets onCount={setTicketCount} /> : view === 'riders' ? <AdminPartners role="captain" /> : view === 'laundromats' ? <AdminPartners role="cleaner" /> : (<>
       {alerts.length > 0 && (
         <div className="ops-alerts">
           {alerts.map((a) => (

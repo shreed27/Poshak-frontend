@@ -49,6 +49,8 @@ export async function makeDb({ upTo, realCatalog = false } = {}) {
     try { await db.exec(fs.readFileSync(path.join(MIGRATIONS, f), 'utf8')); }
     catch (e) { console.log(`MIGRATION ${f} FAILED:`, e.message, e.detail || '', e.hint || ''); process.exit(2); }
   }
+  // Ordering starts closed in production (pre-launch waitlist, 0018); tests exercise the open system.
+  await db.exec(`update app_settings set value='true' where key='ordering_open'`);
   // The older tests were written against the original catalogue (₹49 / ₹69 …). Restore it unless a test wants the real launch catalogue.
   if (!realCatalog) await db.exec(`
     update service_rates set active = true where kind = 'standard' and not price_on_request;

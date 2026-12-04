@@ -87,18 +87,18 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
     return saved.find(a => a.isDefault) || saved[0] || null;
   });
 
-  const { services } = useCatalog();
+  const { services, orderingOpen, settingsLoaded } = useCatalog();
   const geo = useGeolocation();
   const [isLocationPickerOpen, setIsLocationPickerOpen] = useState(false);
   const [awayBannerDismissed, setAwayBannerDismissed] = useState(false);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   // No saved address yet: let the app paint first, then slide the location sheet up over it (like Swiggy / Zomato).
   useEffect(() => {
-    if (activeAddress) return undefined;
+    if (!settingsLoaded || activeAddress || !orderingOpen) return undefined;   // pre-launch: no pickup address needed yet
     const t = setTimeout(() => setIsLocationPickerOpen(true), 650);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [settingsLoaded]);
   const [toast, setToast] = useState(null);
   const [help, setHelp] = useState(null);          // null | { orderId }
   const [now, setNow] = useState(() => Date.now());
@@ -351,7 +351,10 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
     setIsLocationPickerOpen(true);
     return true;
   };
-  const openCart = () => { if (!needAddress()) setIsBookingModalOpen(true); };
+  const openCart = () => {
+    if (!orderingOpen) { setActiveTab('laundry'); setToast({ text: 'We’re not taking orders yet. Join the waitlist on the home screen.', key: Date.now() }); return; }
+    if (!needAddress()) setIsBookingModalOpen(true);
+  };
   const openQuote = () => { if (!needAddress()) setIsQuoteOpen(true); };
 
   return (
@@ -368,7 +371,7 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
         onOpenLocation={() => setIsLocationPickerOpen(true)}
       />
 
-      {!activeAddress && !isLocationPickerOpen && (
+      {orderingOpen && !activeAddress && !isLocationPickerOpen && (
         <div className="psk-away-banner">
           <LocateFixed size={16} />
           <span>Add your pickup location to start booking.</span>
@@ -406,6 +409,9 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
                 onToggle={toggleService}
                 onRequestQuote={openQuote}
                 now={now}
+                user={user}
+                defaultPhone={(addresses.find(a => a.phone) || {}).phone || ''}
+                defaultArea={(activeAddress && (activeAddress.streetArea || '').split(',').slice(-1)[0].trim()) || ''}
               />
             </motion.div>
           )}
@@ -464,7 +470,7 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
       </main>
 
       {/* Sticky cart bar (quick-commerce style) */}
-      {totalCartCount > 0 && !isBookingModalOpen && activeTab === 'laundry' && (
+      {orderingOpen && totalCartCount > 0 && !isBookingModalOpen && activeTab === 'laundry' && (
         <button type="button" className="qc-cartbar" onClick={openCart}>
           <span className="qc-cartbar-l">
             <b>{totalCartCount} {totalCartCount === 1 ? 'service' : 'services'} added</b>

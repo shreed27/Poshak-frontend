@@ -4,15 +4,20 @@ import { useT } from '../../i18n';
 import { useCatalog } from '../../context/CatalogContext';
 import { getProgress, statusCopy } from '../../lib/orderEngine';
 import { BRAND, telHref, supportPhone } from '../../lib/brand';
+import { WaitlistCard } from './WaitlistCard';
 
-export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, onToggle, onRequestQuote, now = Date.now() }) => {
+export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, onToggle, onRequestQuote, now = Date.now(), user, defaultPhone, defaultArea }) => {
   const { t } = useT();
-  const { services, quoteServices, minCharge, support } = useCatalog();
+  const { services, quoteServices, minCharge, support, orderingOpen: open, settingsLoaded } = useCatalog();
+  const orderingOpen = settingsLoaded && open;
   const live = activeOrder ? statusCopy(activeOrder, getProgress(activeOrder, now)) : null;
 
   return (
     <div className="qc-page">
-      {/* Next pickup: what quick-commerce apps lead with ("delivery in 10 min") */}
+      {/* Pre-launch: no ordering yet, join the waitlist instead */}
+      {settingsLoaded && !open && <WaitlistCard user={user} defaultPhone={defaultPhone} defaultArea={defaultArea} />}
+
+      {orderingOpen && <>
       <section className="qc-eta">
         <div className="qc-eta-ic"><Clock size={20} strokeWidth={2.4} /></div>
         <div>
@@ -25,6 +30,7 @@ export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, o
         <span className="qc-perk"><Check size={13} strokeWidth={3} /> Weighed at your door</span>
         <span className="qc-perk"><Check size={13} strokeWidth={3} /> Pay after delivery</span>
       </div>
+      </>}
 
       {activeOrder && (
         <button type="button" className="qc-live" onClick={onNavigateToOrders}>
@@ -57,10 +63,10 @@ export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, o
                   <div className="qc-item-price">₹{svc.unitPrice}<small> per {svc.unit}</small></div>
                 </div>
                 <div className="qc-item-cta">
-                  <button type="button" className={`qc-add ${added ? 'added' : ''}`} onClick={() => onToggle(svc.id)} aria-pressed={added}>
+                  {!orderingOpen ? (settingsLoaded ? <span className="qc-soon">Coming soon</span> : null) : <button type="button" className={`qc-add ${added ? 'added' : ''}`} onClick={() => onToggle(svc.id)} aria-pressed={added}>
                     {added ? <><Check size={14} strokeWidth={3} /> ADDED</> : 'ADD'}
-                  </button>
-                  <span className="qc-est">{added ? 'Tap to remove' : ' '}</span>
+                  </button>}
+                  <span className="qc-est">{orderingOpen && added ? 'Tap to remove' : ' '}</span>
                 </div>
               </li>
             );
@@ -87,8 +93,8 @@ export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, o
                   <div className="qc-item-price">Price on request</div>
                 </div>
                 <div className="qc-item-cta">
-                  <button type="button" className="qc-add quote" onClick={onRequestQuote}>Get quote</button>
-                  <span className="qc-est">Free to ask</span>
+                  {orderingOpen ? <button type="button" className="qc-add quote" onClick={onRequestQuote}>Get quote</button> : settingsLoaded ? <span className="qc-soon">Coming soon</span> : null}
+                  <span className="qc-est">{orderingOpen ? 'Free to ask' : ' '}</span>
                 </div>
               </li>
             ))}

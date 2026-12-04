@@ -492,3 +492,24 @@ tr.off td { opacity: .6; }
 .ops-access { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-style: normal; font-size: 0.7rem; font-weight: 800; }
 .ops-access.full { background: #e9f6ec; color: #0b7a28; }
 .ops-access.view { background: #eef4ff; color: #1d3f8a; }
+/* Waitlist */
+.wl { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 2rem; }
+.wl-switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-width: 2px; }
+.wl-switch h3 { display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.25rem; }
+.wl-switch.closed { border-color: #fbd5c7; background: #fff7f3; }
+.wl-switch.open { border-color: #bfe5c9; background: #f2fbf4; }
+.wl-stats { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; margin: 1rem 0; }
+.wl-stats > div { margin: 0; }
+.wl-stats b { display: block; font-size: 2rem; font-weight: 800; }
+.wl-stats span { color: #6b7280; font-size: 0.82rem; }
+.wl-areas div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.wl-areas em { font-style: normal; font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #f3f4f6; }
+.wl-tools { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+.wl-search { flex: 1; display: flex; align-items: center; gap: 6px; border: 1px solid #e5e7eb; border-radius: 10px; padding: 0 10px; color: #9ca3af; }
+.wl-search input { flex: 1; border: 0; outline: none; padding: 9px 0; font: inherit; font-size: 0.88rem; background: transparent; }
+.wl-row { display: grid; grid-template-columns: 40px 1.1fr 1.3fr auto; gap: 0.75rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid #f0f0f0; }
+.wl-n { font-weight: 800; color: #9ca3af; font-size: 0.82rem; }
+.wl-who b, .wl-where b { display: block; font-size: 0.9rem; }
+.wl-who span, .wl-where span { display: block; font-size: 0.76rem; color: #6b7280; overflow: hidden; text-overflow: ellipsis; }
+.wl-act { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 800px) { .wl-row { grid-template-columns: 30px 1fr; } .wl-where, .wl-act { grid-column: 2; justify-content: flex-start; } .wl-stats { grid-template-columns: 1fr; } }

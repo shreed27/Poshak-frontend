@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, ShieldCheck, Droplets, Wind } from 'lucide-react';
+import { useCatalog } from '../context/CatalogContext';
 
 export const LaundyAbout = ({ onOpenBooking }) => {
+  const { orderingOpen, settingsLoaded } = useCatalog();
   return (
     <section id="about" className="laundy-about-section">
       <div className="laundy-container">
@@ -65,7 +67,7 @@ export const LaundyAbout = ({ onOpenBooking }) => {
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                 >
-                  Get Started
+                  {settingsLoaded && !orderingOpen ? 'Join the waitlist' : 'Get Started'}
                 </motion.button>
               </div>
             </div>

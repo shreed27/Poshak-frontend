@@ -4,7 +4,8 @@ import { Check, Sparkles } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 
 export const LaundyPricing = ({ onOpenBooking }) => {
-  const { services, quoteServices } = useCatalog();
+  const { services, quoteServices, orderingOpen, settingsLoaded } = useCatalog();
+  const waitlist = settingsLoaded && !orderingOpen;
   const rate = (id, fallbackNum) => {
     const x = services.find((v) => v.id === id);
     return { price: `₹${x ? x.unitPrice : fallbackNum}`, unit: `/ ${x?.unit || 'kg'}` };
@@ -185,7 +186,7 @@ export const LaundyPricing = ({ onOpenBooking }) => {
                     whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.96 }}
                   >
-                    <span>{plan.cta}</span>
+                    <span>{waitlist ? 'Join the waitlist' : plan.cta}</span>
                   </motion.button>
                   <span className={`pricing-turnaround-tag ${isDark ? 'text-white-sub' : ''}`}>
                     ⚡ {plan.id === 'alteration-dry-clean' ? 'Timeline' : 'Ready in'} {plan.turnaround}

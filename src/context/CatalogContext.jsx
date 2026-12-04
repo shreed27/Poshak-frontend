@@ -56,6 +56,9 @@ export const CatalogProvider = ({ children }) => {
       memberPct: Number(settings.member_discount_pct ?? 0),
       slotWindows: settings.slot_windows || DEFAULT_WINDOWS,
       support: settings.support || {},
+      // Pre-launch: false until admins open ordering (Admin → Waitlist). Missing setting = open.
+      orderingOpen: settings.ordering_open !== false && settings.ordering_open !== 'false',
+      settingsLoaded: !supabase || version > 0,
       settings,
       version,
       reload
