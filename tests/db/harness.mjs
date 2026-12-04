@@ -68,6 +68,8 @@ export async function seedUsers(db, { staff = true } = {}) {
       ('cap@x.in','captain','Ravi Kumar','9822222222','Splendor KA01AB1234'),
       ('cap2@x.in','captain','Other Cap','9833333333',null),
       ('clean@x.in','cleaner','Laundry One','9844444444',null)`);
+    // The seeded admin is the owner: full access (0017 makes newly added admins view-only by default).
+    await db.exec(`do $$ begin if exists (select 1 from information_schema.columns where table_name='staff_emails' and column_name='view_only') then update staff_emails set view_only=false where email='admin@x.in'; end if; end $$`);
   }
   for (const [id, email] of [[ID.cust, 'cust@x.in'], [ID.cust2, 'cust2@x.in'], [ID.cap, 'cap@x.in'], [ID.cap2, 'cap2@x.in'], [ID.admin, 'admin@x.in'], [ID.cleaner, 'clean@x.in']]) {
     await db.exec(`insert into auth.users(id,email) values ('${id}','${email}')`);

@@ -7,6 +7,9 @@ Deno.serve(handle(async (req) => {
   rateLimit(`refund:${user.id}`, 10);
   const { data: me } = await db.from('profiles').select('role').eq('id', user.id).maybeSingle();
   if (me?.role !== 'admin') throw new HttpError(403, 'Admins only');
+  // View-only admins can look but never move money.
+  const { data: access } = await db.from('staff_emails').select('view_only').eq('email', String(user.email || '').toLowerCase()).maybeSingle();
+  if (access?.view_only) throw new HttpError(403, 'View-only access: you cannot make changes. Ask the owner.');
 
   const { order_id, amount, reason } = await req.json();
   const want = Math.round(Number(amount) * 100) / 100;

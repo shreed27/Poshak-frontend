@@ -111,7 +111,7 @@ const OpsMap = ({ orders, selected, onSelect }) => {
 
 
 // Add / remove the people who can sign in as admin ("makers") or delivery partner. No SQL needed.
-const Team = ({ myEmail }) => {
+const Team = ({ myEmail, canEdit = true }) => {
   const [staff, setStaff] = useState([]);
   const [profiles, setProfiles] = useState([]);
   const [email, setEmail] = useState('');
@@ -155,12 +155,13 @@ const Team = ({ myEmail }) => {
         </div>
       </div>
 
+      {canEdit && (
       <div className="ops-card">
         <h3>Add an admin</h3>
-        <p className="ops-muted">Admins get the full dashboard. Add delivery partners under <b>Riders</b> and laundry partners under <b>Laundromats</b> — they have their own detailed profiles.</p>
+        <p className="ops-muted">New admins start as <b>view-only</b>: they can see everything but can’t change anything. Give someone full access below if they need it. Add delivery partners under <b>Riders</b> and laundry partners under <b>Laundromats</b>.</p>
         <form className="ops-addform" onSubmit={add}>
           <select value={role} onChange={(e) => setRole(e.target.value)}>
-            <option value="admin">Maker / admin (full dashboard)</option>
+            <option value="admin">Admin (starts view-only)</option>
           </select>
           <input type="email" required placeholder="Their Google email" value={email} onChange={(e) => setEmail(e.target.value)} />
           <input required={role !== 'admin'} placeholder="Full name (customers see this)" value={name} onChange={(e) => setName(e.target.value)} />
@@ -171,6 +172,7 @@ const Team = ({ myEmail }) => {
         {msg && <p className="ops-ok">{msg}</p>}
         {error && <div className="ops-error" style={{ margin: '0.5rem 0 0' }}>{error}</div>}
       </div>
+      )}
 
       <div className="ops-card">
         <h3>Who has access ({staff.length})</h3>
@@ -179,12 +181,24 @@ const Team = ({ myEmail }) => {
           <div key={m.email} className="ops-staffrow">
             <div>
               <b>{m.name || m.email}</b>
-              <span>{m.email} · {m.phone || 'no phone'}{m.vehicle ? ` · ${m.vehicle}` : ''}</span>
-              <span>{m.role === 'admin' ? 'Maker / admin' : m.role === 'cleaner' ? 'Laundry partner' : 'Delivery partner'} · {signedIn(m.email) ? 'has signed in' : 'not signed in yet'}</span>
+              <span>{m.email}{m.phone ? ` · ${m.phone}` : ''}{m.vehicle ? ` · ${m.vehicle}` : ''}</span>
+              <span>
+                {m.role === 'admin' ? 'Admin' : m.role === 'cleaner' ? 'Laundry partner' : 'Delivery partner'} · {signedIn(m.email) ? 'has signed in' : 'not signed in yet'}
+                {m.role === 'admin' && <em className={`ops-access ${m.view_only ? 'view' : 'full'}`}>{m.view_only ? 'View only' : 'Full access'}</em>}
+              </span>
             </div>
             {m.email.toLowerCase() === (myEmail || '').toLowerCase()
               ? <em>you</em>
-              : <button className="ops-btn ops-btn-danger" onClick={() => window.confirm(`Remove ${m.email}?`) && run(() => supabase.rpc('admin_remove_staff', { p_email: m.email }), `${m.email} removed`)}>Remove</button>}
+              : canEdit && (
+                <div className="ops-row" style={{ gap: '0.5rem' }}>
+                  {m.role === 'admin' && (
+                    <button className="ops-btn" onClick={() => run(() => supabase.rpc('admin_set_admin_access', { p_email: m.email, p_view_only: !m.view_only }), m.view_only ? `${m.name || m.email} now has full access` : `${m.name || m.email} is now view-only`)}>
+                      {m.view_only ? 'Give full access' : 'Make view-only'}
+                    </button>
+                  )}
+                  <button className="ops-btn ops-btn-danger" onClick={() => window.confirm(`Remove ${m.email}?`) && run(() => supabase.rpc('admin_remove_staff', { p_email: m.email }), `${m.email} removed`)}>Remove</button>
+                </div>
+              )}
           </div>
         ))}
       </div>
@@ -218,6 +232,8 @@ const NAV = [
 
 const Dashboard = () => {
   const { session, logout } = useAuth();
+  const [access, setAccess] = useState('full');   // 'full' | 'view' (view-only admins can look, not change)
+  useEffect(() => { supabase.rpc('my_admin_access').then(({ data }) => { if (data) setAccess(data); }); }, []);
   const [rows, setRows] = useState([]);
   const [captains, setCaptains] = useState([]);
   const [cleaners, setCleaners] = useState([]);
@@ -367,6 +383,9 @@ const Dashboard = () => {
       </nav>
       <main className="ops-main">
 
+      {access === 'view' && (
+        <div className="ops-viewonly-banner"><b>View-only access.</b> You can see everything, but you can’t make changes. Ask the owner if you need to change something.</div>
+      )}
       {flash && <div className="ops-flash"><Bell size={16} /> {flash}</div>}
       {waitingCount > 0 && (
         <div className="ops-flash ops-flash-warn"><Bell size={16} /> {waitingCount} order{waitingCount > 1 ? 's are' : ' is'} waiting more than {WAIT_WARN_MIN} min for a delivery partner. Customers see “Assigning a delivery partner”.</div>
@@ -374,7 +393,7 @@ const Dashboard = () => {
       {error && <div className="ops-error">{error}</div>}
 
       {okMsg && <div className="ops-ok-bar" onClick={() => setOkMsg('')}>{okMsg}</div>}
-      {view === 'quotes' ? <AdminQuotes onCount={setQuoteCount} /> : view === 'system' ? <AdminSystem /> : view === 'live' ? <AdminLive /> : view === 'overview' ? <AdminAnalytics /> : view === 'customers' ? <AdminCustomers /> : view === 'finance' ? <AdminFinance /> : view === 'audit' ? <AdminAudit /> : view === 'team' ? <Team myEmail={session.user.email} /> : view === 'settings' ? <AdminSettings /> : view === 'tickets' ? <AdminTickets onCount={setTicketCount} /> : view === 'riders' ? <AdminPartners role="captain" /> : view === 'laundromats' ? <AdminPartners role="cleaner" /> : (<>
+      {view === 'quotes' ? <AdminQuotes onCount={setQuoteCount} /> : view === 'system' ? <AdminSystem /> : view === 'live' ? <AdminLive /> : view === 'overview' ? <AdminAnalytics /> : view === 'customers' ? <AdminCustomers /> : view === 'finance' ? <AdminFinance /> : view === 'audit' ? <AdminAudit /> : view === 'team' ? <Team myEmail={session.user.email} canEdit={access === 'full'} /> : view === 'settings' ? <AdminSettings /> : view === 'tickets' ? <AdminTickets onCount={setTicketCount} /> : view === 'riders' ? <AdminPartners role="captain" /> : view === 'laundromats' ? <AdminPartners role="cleaner" /> : (<>
       {alerts.length > 0 && (
         <div className="ops-alerts">
           {alerts.map((a) => (
