@@ -194,7 +194,7 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
         </div>
         <div className="login-top-city-tag">
           <span className="live-dot-pulse"></span>
-          <span>Bengaluru Atelier</span>
+          <span>SG Palya, Bengaluru</span>
         </div>
       </header>
 
@@ -209,8 +209,8 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
         >
           <div className="login-visual-backdrop">
             <img 
-              src="/hero-specialist.jpg" 
-              alt="Pohsak Master Garment Specialist" 
+              src="/images/hero-laundromat.jpg" 
+              alt="Washing machines in a laundromat" 
               className="login-visual-bg-img"
             />
             <div className="login-visual-gradient-mask"></div>
@@ -219,15 +219,15 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
           <div className="login-visual-content">
             <div className="login-badge-pill">
               <Sparkles size={14} className="text-orange" />
-              <span>DOORSTEP PICKUP ACCESS</span>
+              <span>DOORSTEP LAUNDRY</span>
             </div>
 
             <h1 className="login-visual-headline">
-              Elevate Your Wardrobe Care in Bengaluru.
+              Laundry, picked up and delivered.
             </h1>
 
             <p className="login-visual-subtext">
-              Sign in to unlock seamless scheduled pickups, live order tracking, and master dry cleaning for your cherished fabrics.
+              Sign in with Google to book a pickup. A delivery partner collects your clothes, weighs them at your door, and brings them back clean.
             </p>
 
             {/* Feature Highlights Grid */}
@@ -257,8 +257,8 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
                   <ShieldCheck size={16} />
                 </div>
                 <div>
-                  <strong>Zero Pre-Payment Required</strong>
-                  <p>Pay conveniently on delivery via UPI (GPay, PhonePe) or cash</p>
+                  <strong>No payment upfront</strong>
+                  <p>Pay after weighing: online in the app, or by UPI or cash on delivery</p>
                 </div>
               </div>
             </div>
@@ -469,6 +469,7 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
                 {authError && <div role="alert" style={{ background: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', borderRadius: 12, padding: '.6rem .8rem', fontSize: '.82rem', margin: '0 0 .9rem', lineHeight: 1.4 }}>{authError}</div>}
 
                 {/* Method Tabs */}
+                {(!supabase || phoneEnabled) && (
                 <div className="login-tabs-row">
                   <button 
                     className={`login-tab-btn ${authMethod === 'google' ? 'active' : ''}`}
@@ -484,13 +485,16 @@ export const LoginPage = ({ bookingService, onBackToHome, onLoginSuccess }) => {
                       <span>Phone OTP</span>
                     </button>
                   )}
+                  {!supabase && (
                   <button 
                     className={`login-tab-btn ${authMethod === 'email' ? 'active' : ''}`}
                     onClick={() => { setAuthMethod('email'); setOtpSent(false); setAuthError(null); }}
                   >
                     <span>Email</span>
                   </button>
+                  )}
                 </div>
+                )}
 
                 {/* DPDP Act, 2023 Statutory Consent & Terms Checkbox */}
                 <div style={{

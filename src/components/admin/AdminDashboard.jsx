@@ -35,6 +35,11 @@ import './ops2.css';
 
 const SELECT = '*, order_events(status, created_at)';
 
+// No pickup slots any more: the customer is told a delivery partner is being assigned, so flag orders nobody has taken.
+const WAIT_WARN_MIN = 10;
+const fmtWait = (m) => (m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h` : `${Math.floor(m / 1440)} d`);
+const waitingMin = (o) => (o.dbStatus === 'placed' && o.createdAtIso ? Math.floor((Date.now() - new Date(o.createdAtIso).getTime()) / 60000) : 0);
+
 const beep = () => {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -291,6 +296,13 @@ const Dashboard = () => {
     return subscribeOrders('admin', load);
   }, [load]);
 
+  // Re-check every 30 s for orders that have waited too long, and chime when a new one crosses the line.
+  const [, setTick] = useState(0);
+  useEffect(() => { const id = setInterval(() => setTick((n) => n + 1), 30000); return () => clearInterval(id); }, []);
+  const waitingCount = rows.filter((o) => waitingMin(o) >= WAIT_WARN_MIN).length;
+  const lastWaiting = useRef(0);
+  useEffect(() => { if (waitingCount > lastWaiting.current) beep(); lastWaiting.current = waitingCount; }, [waitingCount]);
+
   const counts = useMemo(() => {
     const today = new Date().toDateString();
     const delivered = rows.filter((o) => o.dbStatus === 'delivered' && new Date(o.updatedAtIso).toDateString() === today);
@@ -356,6 +368,9 @@ const Dashboard = () => {
       <main className="ops-main">
 
       {flash && <div className="ops-flash"><Bell size={16} /> {flash}</div>}
+      {waitingCount > 0 && (
+        <div className="ops-flash ops-flash-warn"><Bell size={16} /> {waitingCount} order{waitingCount > 1 ? 's are' : ' is'} waiting more than {WAIT_WARN_MIN} min for a delivery partner. Customers see “Assigning a delivery partner”.</div>
+      )}
       {error && <div className="ops-error">{error}</div>}
 
       {okMsg && <div className="ops-ok-bar" onClick={() => setOkMsg('')}>{okMsg}</div>}
@@ -412,8 +427,15 @@ const Dashboard = () => {
                   <b>#{o.orderId}</b>
                   <span className={`ops-badge b-${o.dbStatus}`}>{o.assignment === 'offered' && o.dbStatus === 'captain_assigned' ? 'Offered…' : STATUS_LABEL[o.dbStatus]}</span>
                 </div>
+                <div className="ops-order-cust">
+                  <b>{o.customerName || o.customerEmail || 'Customer'}</b>
+                  {o.customerPhone && <a href={`tel:${String(o.customerPhone).replace(/[^+\d]/g, '')}`} onClick={(e) => e.stopPropagation()}>{o.customerPhone}</a>}
+                </div>
+                <div className="ops-order-addr">{[o.pickupAddress, o.landmark && `near ${o.landmark}`].filter(Boolean).join(' · ') || 'No address'}</div>
                 <div className="ops-order-name">{o.serviceName}</div>
+                {o.specialInstructions && <div className="ops-order-note">“{o.specialInstructions}”</div>}
                 <div className="ops-order-meta">{o.finalAmount == null && (o.bookedItems || []).some((it) => it.by_weight) ? 'To be weighed' : `₹${o.totalAmount}`} · {o.paymentStatus === 'paid' ? 'Paid' : o.paidAmount > 0 ? 'Part paid' : 'COD'} · {o.pickupSlot}</div>
+                {waitingMin(o) >= WAIT_WARN_MIN && <div className="ops-waiting">Waiting {fmtWait(waitingMin(o))} for a delivery partner — assign now</div>}
                 <div className="ops-order-meta">{ago(o.createdAtIso)}{o.rider ? ` · ${o.rider.name}` : ' · unassigned'}{o.eta ? <b className="ops-eta"> · ETA {fmtMin(o.eta.minutes)}</b> : ''}</div>
               </button>
             ))}

@@ -194,6 +194,9 @@ export const MainApp = ({ user, logout, onBackToLanding }) => {
       supabase.auth.getUser()
         .then(({ data }) => placeOrder(order, data.user))   // realtime/refetch swaps the optimistic copy for the saved one
         .then((saved) => {
+          // The database gives the order its real number (PSK-0001 …): swap the temporary copy for the saved one.
+          setOrders(prev => [saved, ...prev.filter(o => o.orderId !== order.orderId && o.orderId !== saved.orderId)]);
+          setToast({ text: `Order ${saved.orderId} placed`, key: Date.now() });
           // Photos go to private storage under the order's id (only the customer, its rider and admins can see them).
           if (files.length) {
             Promise.all(files.map((f) => uploadOrderPhoto(saved.dbId, f, 'customer')))

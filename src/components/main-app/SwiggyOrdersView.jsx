@@ -5,7 +5,6 @@ import { getProgress, statusCopy, TOTAL_SECONDS } from '../../lib/orderEngine';
 import { useT } from '../../i18n';
 import { useSignedUrls } from '../../lib/photos';
 import { InvoiceButton } from '../InvoiceButton';
-import { RescheduleModal } from './RescheduleModal';
 import { supabase } from '../../lib/supabase';
 import { tipCaptain, usePaymentsLive } from '../../lib/payments';
 import { useCustomerPhotos } from '../../lib/photos';
@@ -94,7 +93,6 @@ const BillBox = ({ order, onPayNow }) => {
 
 const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
   const { t } = useT();
-  const [resched, setResched] = useState(null);   // 'pickup' | 'delivery'
   const p = getProgress(order, now);
   const copy = statusCopy(order, p);
   const canCancel = p.step === 0 && !p.done;  // DB also enforces: only before pickup
@@ -106,7 +104,7 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
     <motion.div className="psk-active-card" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <div className="psk-active-top">
         <div>
-          <span className="psk-live-pill"><span className="psk-live-dot" /> Order #{order.orderId}</span>
+          <span className="psk-live-pill"><span className="psk-live-dot" /> {order.pendingSave ? 'Placing your order…' : `Order #${order.orderId}`}</span>
           <h3>{copy.title}</h3>
           <p className="psk-eta"><Clock size={14} /> {copy.sub}</p>
         </div>
@@ -185,7 +183,6 @@ const ActiveOrderCard = ({ order, now, onCancel, onPayNow, onReport }) => {
           <button className="psk-report-btn" style={{ marginTop: 0 }} onClick={() => onReport(order)}>Report a problem</button>
         </div>
       )}
-      {resched && <RescheduleModal order={order} kind={resched} onClose={() => setResched(null)} />}
 
       {canCancel && (
         <button className="psk-cancel-btn" onClick={() => onCancel(order.orderId)}>

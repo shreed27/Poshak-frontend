@@ -30,7 +30,7 @@ export const SwiggyHomeView = ({ activeOrder, onNavigateToOrders, basket = {}, o
         <button type="button" className="qc-live" onClick={onNavigateToOrders}>
           <span className="qc-live-dot" />
           <div style={{ minWidth: 0 }}>
-            <b>#{activeOrder.orderId} · {live.title}</b>
+            <b>{activeOrder.pendingSave ? 'Placing your order…' : `#${activeOrder.orderId} · ${live.title}`}</b>
             <span>{live.sub}</span>
           </div>
           <em>{t('track.live')} ›</em>
