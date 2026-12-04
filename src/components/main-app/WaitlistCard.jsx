@@ -27,6 +27,8 @@ export const WaitlistCard = ({ user, defaultPhone = '', defaultArea = '' }) => {
     setBusy(false);
     if (err) { setError(err.message); return; }
     setMine({ ...data, phone, area, pincode });
+    // Welcome email / WhatsApp (sent by the server once; skipped quietly if not set up yet).
+    if (data?.new) supabase.functions.invoke('waitlist-welcome', { body: {} }).catch(() => {});
     setEditing(false);
   };
 

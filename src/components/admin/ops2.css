@@ -513,3 +513,7 @@ tr.off td { opacity: .6; }
 .wl-who span, .wl-where span { display: block; font-size: 0.76rem; color: #6b7280; overflow: hidden; text-overflow: ellipsis; }
 .wl-act { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
 @media (max-width: 800px) { .wl-row { grid-template-columns: 30px 1fr; } .wl-where, .wl-act { grid-column: 2; justify-content: flex-start; } .wl-stats { grid-template-columns: 1fr; } }
+.wl-sent { display: flex !important; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.wl-sent em { font-style: normal; display: inline-flex; align-items: center; gap: 3px; font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #f3f4f6; color: #6b7280; }
+.wl-sent em.on { background: #e9f6ec; color: #0b7a28; }
+.wl-sent em.err { background: #fdecea; color: #b42318; }
